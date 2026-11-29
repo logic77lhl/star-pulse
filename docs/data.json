@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T10:37:10+08:00",
+ "generated_at": "2026-11-29T09:13:04+08:00",
  "tz_offset_hours": 8,
  "snapshot_dates": [
   "2026-09-14",
@@ -77,10 +77,11 @@
   "2026-11-25",
   "2026-11-26",
   "2026-11-27",
-  "2026-11-28"
+  "2026-11-28",
+  "2026-11-29"
  ],
- "tracked_repos": 8169,
- "latest_date": "2026-11-28",
+ "tracked_repos": 8509,
+ "latest_date": "2026-11-29",
  "daily_summary": [
   {
    "date": "2026-09-14",
@@ -917,196 +918,207 @@
    "top_delta": 1465,
    "new_repos": 245,
    "prev": "2026-11-27"
+  },
+  {
+   "date": "2026-11-29",
+   "repos": 798,
+   "is_first": false,
+   "total_gain": 43864,
+   "gainers": 315,
+   "top_name": "trustno1-coder/VIctory-NVIDIA",
+   "top_delta": 3391,
+   "new_repos": 340,
+   "prev": "2026-11-28"
   }
  ],
  "cumulative_top": [
   {
    "full_name": "debpalash/VoiceStudio",
-   "delta": 91988,
-   "stars": 119416,
+   "delta": 92422,
+   "stars": 119850,
    "language": "Python"
   },
   {
    "full_name": "eternity4719/HowToLiveBetter",
-   "delta": 77610,
-   "stars": 77825,
+   "delta": 77685,
+   "stars": 77900,
    "language": "HTML"
   },
   {
    "full_name": "mattpocock/skills",
-   "delta": 72834,
-   "stars": 334305,
+   "delta": 73333,
+   "stars": 334804,
    "language": "Shell"
   },
   {
    "full_name": "DietrichGebert/ponytail",
-   "delta": 62601,
-   "stars": 200168,
+   "delta": 63270,
+   "stars": 200837,
    "language": "JavaScript"
   },
   {
    "full_name": "affaan-m/ECC",
-   "delta": 54025,
-   "stars": 311906,
+   "delta": 54628,
+   "stars": 312509,
    "language": "JavaScript"
   },
   {
    "full_name": "heygen-com/hyperframes",
-   "delta": 41848,
-   "stars": 91564,
+   "delta": 42396,
+   "stars": 92112,
    "language": "TypeScript"
   },
   {
    "full_name": "tt-a1i/archify",
-   "delta": 39827,
-   "stars": 100987,
+   "delta": 40081,
+   "stars": 101241,
    "language": "JavaScript"
   },
   {
    "full_name": "cathrynlavery/diagram-design",
-   "delta": 35123,
-   "stars": 74491,
+   "delta": 35580,
+   "stars": 74948,
    "language": "HTML"
   },
   {
    "full_name": "bilawalsidhu/gods-eye-view",
-   "delta": 34856,
-   "stars": 67200,
+   "delta": 34995,
+   "stars": 67339,
    "language": "JavaScript"
   },
   {
    "full_name": "alibaba/open-code-review",
-   "delta": 33108,
-   "stars": 56912,
+   "delta": 33281,
+   "stars": 57085,
    "language": "Go"
   }
  ],
  "cumulative_comparable": 203,
  "daily_top": [
   {
+   "full_name": "trustno1-coder/VIctory-NVIDIA",
+   "language": "Rust",
+   "delta": 3391,
+   "stars": 6986
+  },
+  {
+   "full_name": "Leaf82770/windows-mica-backdrop-customizer",
+   "language": "C#",
+   "delta": 1194,
+   "stars": 1800
+  },
+  {
    "full_name": "elementalsouls/Claude-BugHunter",
    "language": "Python",
-   "delta": 1465,
-   "stars": 26184
+   "delta": 1173,
+   "stars": 27357
   },
   {
-   "full_name": "nexu-io/opengame",
-   "language": "TypeScript",
-   "delta": 1220,
-   "stars": 2313
+   "full_name": "quartzdev666/windows-pdf-editor",
+   "language": "Python",
+   "delta": 1168,
+   "stars": 1772
   },
   {
-   "full_name": "Pixel679-cmyk/windows-titlebar-blur-customizer",
+   "full_name": "Codelab781/windows-clipboard-sync-manager",
+   "language": "C#",
+   "delta": 1126,
+   "stars": 1725
+  },
+  {
+   "full_name": "hollow-445/windows-keyboard-manager",
+   "language": "Haskell",
+   "delta": 1046,
+   "stars": 1664
+  },
+  {
+   "full_name": "Quill400/windows-image-viewer",
    "language": "C++",
-   "delta": 1154,
-   "stars": 1505
-  },
-  {
-   "full_name": "4lwayz/portwatch-vi",
-   "language": "JavaScript",
-   "delta": 886,
-   "stars": 6799
-  },
-  {
-   "full_name": "mjmirza/app-store-compliance",
-   "language": "Shell",
-   "delta": 883,
-   "stars": 7959
+   "delta": 1021,
+   "stars": 1620
   },
   {
    "full_name": "Reukix/Reloc",
    "language": "Swift",
-   "delta": 832,
-   "stars": 1716
+   "delta": 929,
+   "stars": 2645
   },
   {
-   "full_name": "obra/superpowers",
-   "language": "Shell",
-   "delta": 814,
-   "stars": 328365
+   "full_name": "riveran0226/windows-explorer-blur-mica",
+   "language": "C++",
+   "delta": 923,
+   "stars": 1559
   },
   {
-   "full_name": "DietrichGebert/ponytail",
-   "language": "JavaScript",
-   "delta": 759,
-   "stars": 200168
-  },
-  {
-   "full_name": "firecrawl/firecrawl",
-   "language": "TypeScript",
-   "delta": 714,
-   "stars": 211725
-  },
-  {
-   "full_name": "XiaoYouChR/Ghost-Downloader-3",
-   "language": "Python",
-   "delta": 684,
-   "stars": 19908
+   "full_name": "mist-8659/windows-mouse-keyboard-sharing-kvm",
+   "language": "C++",
+   "delta": 922,
+   "stars": 1551
   }
  ],
  "narration": {
   "_warm": true,
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "window": [
    "2026-09-14",
-   "2026-11-28"
+   "2026-11-29"
   ],
   "takeaways": {
    "today": {
     "key": "today",
-    "text": "今天全网新增 +33,498 颗星，低于 75 天均值（+43,778）；在已记录的 75 天里排第 50。最热闹的一天是 2026-10-13（+120,528）。",
+    "text": "今天全网新增 +43,864 颗星，比前一天多了 31%，是明显偏热的一天；在已记录的 76 天里排第 25。最热闹的一天是 2026-10-13（+120,528）。",
     "facts": {
-     "total_gain": 33498,
-     "avg_gain": 43778,
-     "days": 75,
-     "rank_by_gain": 50,
-     "wow_pct": -19,
-     "gainers": 263,
+     "total_gain": 43864,
+     "avg_gain": 43779,
+     "days": 76,
+     "rank_by_gain": 25,
+     "wow_pct": 31,
+     "gainers": 315,
      "peak_date": "2026-10-13",
      "peak_gain": 120528
     }
    },
    "daily_top": {
     "key": "daily_top",
-    "text": "今天涨得最快的是 elementalsouls/Claude-BugHunter，+1,465；其次是 nexu-io/opengame，+1,220。头名只占当日增量的 4%，涨得相当分散。",
+    "text": "今天涨得最快的是 trustno1-coder/VIctory-NVIDIA，+3,391；其次是 Leaf82770/windows-mica-backdrop-customizer，+1,194。头名只占当日增量的 8%，涨得相当分散。",
     "facts": {
-     "leader": "elementalsouls/Claude-BugHunter",
-     "leader_delta": 1465,
-     "runner_up": "nexu-io/opengame",
-     "runner_up_delta": 1220,
-     "leader_share_pct": 4,
-     "total_gain": 33498
+     "leader": "trustno1-coder/VIctory-NVIDIA",
+     "leader_delta": 3391,
+     "runner_up": "Leaf82770/windows-mica-backdrop-customizer",
+     "runner_up_delta": 1194,
+     "leader_share_pct": 8,
+     "total_gain": 43864
     }
    },
    "cumulative_top": {
     "key": "cumulative_top",
-    "text": "2026-09-14 到 2026-11-28 这段时间，debpalash/VoiceStudio 累计涨了 +91,988，是榜首；eternity4719/HowToLiveBetter 以 +77,610 紧随其后。这个榜只算两端都有快照的 203 个仓库，窗口对所有人一致。",
+    "text": "2026-09-14 到 2026-11-29 这段时间，debpalash/VoiceStudio 累计涨了 +92,422，是榜首；eternity4719/HowToLiveBetter 以 +77,685 紧随其后。这个榜只算两端都有快照的 203 个仓库，窗口对所有人一致。",
     "facts": {
      "leader": "debpalash/VoiceStudio",
-     "leader_delta": 91988,
+     "leader_delta": 92422,
      "runner_up": "eternity4719/HowToLiveBetter",
-     "runner_up_delta": 77610,
+     "runner_up_delta": 77685,
      "comparable": 203,
      "start": "2026-09-14",
-     "end": "2026-11-28"
+     "end": "2026-11-29"
     }
    },
    "breadth": {
     "key": "breadth",
-    "text": "今天有 263 个项目在涨，占追踪池的 33%。",
+    "text": "今天有 315 个项目在涨，占追踪池的 39%。",
     "facts": {
-     "gainers": 263,
+     "gainers": 315,
      "tracked": 798,
-     "gainers_pct": 33
+     "gainers_pct": 39
     }
    },
    "languages": {
     "key": "languages",
-    "text": "追踪的 798 个项目里，HTML 最多，194 个，占 24%；其次是 Python（153）。",
+    "text": "追踪的 798 个项目里，HTML 最多，340 个，占 43%；其次是 Python（119）。",
     "facts": {
      "top": "HTML",
-     "top_n": 194,
-     "top_pct": 24,
+     "top_n": 340,
+     "top_pct": 43,
      "distinct": 29,
      "total_repos": 798
     }

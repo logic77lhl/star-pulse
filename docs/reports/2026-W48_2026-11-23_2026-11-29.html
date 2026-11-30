@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 星耀榜 · 2026-W48</title>
+<style>
+:root {
+  color-scheme: light;
+
+  --bg:          #fbf9f5;
+  --surface:     #ffffff;
+  --surface-2:   #f5f2ea;
+  --border:      #e7e2d7;
+  --border-2:    #d2cbba;
+  --text:        #16181c;
+  --text-2:      #39404b;
+  --text-3:      #8b9199;
+  --accent:      #8a6200;
+  --accent-2:    #e0a900;
+  --accent-fill: #f6c800;
+  --accent-soft: rgba(246, 200, 0, .18);
+  --up:          #b45309;
+  --up-soft:     rgba(180, 83, 9, .10);
+  --down:        #0f9d6b;
+  --warn-bg:     #fdf4e4;
+  --warn-border: #eecb96;
+  --warn-text:   #7a4a0b;
+  --grid:        rgba(120, 116, 106, .22);
+  --shadow:      0 1px 2px rgba(28, 26, 22, .04), 0 8px 24px rgba(28, 26, 22, .05);
+  --head-bg:     rgba(251, 249, 245, .85);
+  --glow:        radial-gradient(900px 380px at 8% -12%, rgba(246, 200, 0, .14), transparent 60%),
+                 radial-gradient(700px 340px at 92% -4%, rgba(3, 105, 161, .05), transparent 55%);
+  /* 档案深度色标：与卡库同一套低饱和矿物色 */
+  --t-legendary: #8a6200; --t-epic: #9c5a2e; --t-rare: #2f6d8c;
+  --t-uncommon:  #4a7a55; --t-common: #9a958a;
+
+  --r:      12px;
+  --r-sm:   8px;
+  --r-pill: 999px;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", "宋体", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  --max: 1160px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0 20px 72px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.62;
+  background: var(--glow), var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: var(--max); margin: 0 auto; }
+
+/* ── 页头 ─────────────────────────────────────────── */
+.topbar { padding: 44px 0 10px; }
+h1 { font-family: var(--serif); font-size: 46px; line-height: 1.18; font-weight: 400; letter-spacing: -.012em; margin: 0 0 14px; }
+h1 .brand { color: var(--text-3); font-weight: 400; }
+h2 { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: -.008em; margin: 0 0 4px; }
+h3 { font-size: 14px; font-weight: 650; margin: 0 0 4px; }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; color: var(--text-3); margin-bottom: 18px; }
+.lede { color: var(--text-2); font-size: 16px; margin: 0 0 18px; max-width: 60ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--text-3); font-size: 13px; font-family: var(--mono); }
+.meta b { color: var(--text-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.note { color: var(--text-3); font-size: 13px; margin: 6px 0 14px; max-width: 78ch; }
+.note b { color: var(--text-2); font-weight: 600; }
+/* 首页 Hero 两栏：左陈述、右竖线旁白（对齐索引站首屏） */
+.hero.two-col { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 44px; align-items: start; }
+.hero-main { min-width: 0; }
+.hero-aside { border-left: 1px solid var(--border-2); padding-left: 26px; color: var(--text-2); font-size: 13.5px; }
+.hero-aside p { margin: 0 0 12px; }
+.hero-aside .q { color: var(--text-3); font-family: var(--serif); font-size: 15px; }
+@media (max-width: 820px) {
+  .hero.two-col { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero-aside { border-left: 0; border-top: 1px solid var(--border); padding: 16px 0 0; }
+}
+/* 元信息药丸：把「数据截至 / 天数 / 时区」从一串灰字变成可读的坐标 */
+.meta .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px; }
+.meta.plain { font-family: var(--sans); }
+
+/* ── 指标条：连通的一条，主角卡用琥珀金竖条标出 ───────── */
+.kpis {
+  display: grid; gap: 1px; margin: 22px 0 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--border); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow);
+}
+.kpi {
+  background: var(--surface);
+  padding: 17px 18px 15px;
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; position: relative;
+}
+.kpi.primary::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent-fill); }
+.kpi .k { font-size: 12px; color: var(--text-3); font-weight: 500; }
+.kpi .v {
+  font-family: var(--mono); font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.kpi.primary .v { color: var(--text); }
+.kpi .v .u { font-size: 13px; font-weight: 500; color: var(--text-3); margin-left: 3px; letter-spacing: 0; font-family: var(--sans); }
+.kpi .d { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.kpi .d .up { color: var(--up); font-weight: 600; }
+.kpi .d .down { color: var(--down); font-weight: 600; }
+.kpi .spark { margin-top: 8px; height: 30px; }
+.kpi .spark svg { display: block; width: 100%; height: 30px; }
+
+/* ── 面板 ─────────────────────────────────────────── */
+.panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 20px 22px 22px; margin-top: 16px; box-shadow: var(--shadow); min-width: 0;
+}
+.panel > h2 { margin-bottom: 3px; }
+.panel > .note:last-child { margin-bottom: 0; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.panel-head h2 { font-family: var(--serif); font-size: 18px; font-weight: 400; margin: 0; }
+.panel-head .more { font-size: 12.5px; white-space: nowrap; color: var(--text-2); }
+
+/* 两栏分组：打破「一张接一张白卡」的瀑布节奏 */
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 16px; margin-top: 16px; }
+.grid-2 > .panel { margin-top: 0; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* 编号分区标题：给长页一个骨架和方向 */
+.section-cap { display: flex; align-items: center; gap: 10px; margin: 40px 0 0; }
+.section-cap .no { font-family: var(--mono); font-size: 11px; color: var(--accent); border: 1px solid var(--border-2); border-radius: 6px; padding: 1px 7px; }
+.section-cap h3 { font-family: var(--serif); font-size: 17px; font-weight: 400; margin: 0; }
+.section-cap .line { flex: 1; height: 1px; background: var(--border); }
+.section-cap .cap-note { font-size: 12px; color: var(--text-3); }
+
+/* 方法卡（口径说明） */
+.method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+@media (max-width: 760px) { .method { grid-template-columns: minmax(0, 1fr); } }
+.method .m .t { font-weight: 650; font-size: 13.5px; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+.method .m .t i { width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-size: 11px; display: grid; place-items: center; font-style: normal; flex: none; }
+.method .m p { margin: 0; font-size: 12.5px; color: var(--text-2); }
+
+/* ── 结论句：标题下面先给答案，图只是佐证 ───────────── */
+.takeaway {
+  margin: 2px 0 18px; padding: 12px 16px;
+  background: var(--accent-soft); border-left: 3px solid var(--accent-fill);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 14px; line-height: 1.7; color: var(--text);
+}
+.takeaway b { color: var(--accent); font-weight: 650; font-family: var(--mono); }
+.takeaway .tk-label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--text-3); margin-bottom: 5px; }
+
+/* ── 一目了然榜单（AA 式：名字 + 条 + 数字） ─────────── */
+.leaderboard { display: grid; gap: 3px; margin-top: 4px; }
+.lb-row {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(60px, 1.1fr) auto;
+  align-items: center; gap: 12px; padding: 8px 8px; border-radius: 8px; min-width: 0;
+}
+.lb-row:hover { background: var(--surface-2); }
+.lb-rank { font-family: var(--mono); font-size: 12.5px; color: var(--text-3); text-align: center; }
+.lb-row.top .lb-rank { color: var(--accent); font-weight: 700; }
+.lb-name { min-width: 0; font-family: var(--mono); font-size: 13px; }
+.lb-name a.repo { color: var(--text); text-decoration: none; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-name a.repo:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.lb-name .sub { display: flex; gap: 10px; font-size: 11px; color: var(--text-3); margin-top: 2px; font-family: var(--sans); }
+.lb-name .sub .lang { display: inline-flex; align-items: center; gap: 5px; }
+.lb-name .sub .lang::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); }
+.lb-track { background: var(--surface-2); border-radius: 3px; height: 12px; overflow: hidden; min-width: 0; }
+.lb-track > i { display: block; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--accent) 45%, var(--surface-2)); }
+.lb-row.top .lb-track > i { background: var(--accent-fill); }
+.lb-val { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--up); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+@media (max-width: 620px) {
+  .lb-row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; }
+  .lb-track { grid-column: 2 / 4; grid-row: 2; height: 6px; }
+  .lb-name { grid-column: 2; grid-row: 1; }
+  .lb-val { grid-column: 3; grid-row: 1; font-size: 13px; }
+}
+
+/* ── 表格 ─────────────────────────────────────────── */
+/* 宽表格必须有自己的横向滚动容器。少了它，表格会把**整页**撑宽 ——
+   窄屏上标题、说明、页脚全部被裁掉且无法滚动（实测页面 scrollWidth 402→617）。 */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.data th {
+  text-align: left; padding: 9px 12px; font-size: 12px; font-weight: 600;
+  color: var(--text-3); text-transform: none; letter-spacing: .01em;
+  border-bottom: 1px solid var(--border-2); white-space: nowrap;
+  position: sticky; top: 0; background: var(--surface); z-index: 2;
+}
+table.data td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data tbody tr:hover td { background: var(--surface-2); }
+table.data .num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.data td.num { font-weight: 600; }
+table.data.compact td, table.data.compact th { padding: 7px 10px; }
+table.data .rank { color: var(--text-3); font-variant-numeric: tabular-nums; width: 1%; }
+table.data tbody tr:nth-child(-n+3) .rank { color: var(--text); font-weight: 650; }
+/* 简介列：限宽 + 弱化，避免长文本把行高撑得参差不齐 */
+table.data td.desc { color: var(--text-2); font-size: 13px; min-width: 240px; max-width: 460px; }
+
+/* 表格里代表数值强度的内联条：让 +11,059 和 +29 一眼可分 */
+.bar { display: block; height: 4px; border-radius: 2px; background: var(--up-soft); margin-top: 4px; min-width: 2px; }
+.bar > i { display: block; height: 100%; border-radius: 2px; background: var(--up); }
+
+/* ── 语义色 ───────────────────────────────────────── */
+.up { color: var(--up); font-weight: 620; font-variant-numeric: tabular-nums; }
+.down { color: var(--down); font-weight: 620; font-variant-numeric: tabular-nums; }
+.zero { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-3); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2.5px; }
+a.repo { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 2.5px; }
+a.repo:hover { text-decoration-color: currentColor; }
+a.repo .ext { font-size: .8em; margin-left: 3px; opacity: .45; }
+
+.tag {
+  display: inline-block; padding: 1px 8px; border-radius: var(--r-pill);
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 12px; font-weight: 550; white-space: nowrap;
+}
+.tag.plain { background: var(--surface-2); color: var(--text-2); }
+
+/* ── 提示条 ───────────────────────────────────────── */
+.banner {
+  background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+  padding: 12px 16px; border-radius: var(--r); margin: 16px 0 0; font-size: 13.5px;
+}
+.banner b { font-weight: 650; }
+
+/* ── 图表 ─────────────────────────────────────────── */
+/* overflow-x 是必须的：折线图带 min-width，没有这层滚动容器时它会把**整个页面**
+   撑到 560px 宽，窄屏上标题、说明、表格全部被裁掉且无法滚动。 */
+.chart { margin-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.chart svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 12.5px; color: var(--text-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+
+/* 横向条形榜（周报的「增长分布」）：纯 CSS，标签真实文本，窄屏自动换行 */
+.hbars { display: grid; gap: 6px; margin-top: 14px; }
+.hbar { display: grid; grid-template-columns: minmax(90px, 22%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
+.hbar .lbl { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar .track { background: var(--surface-2); border-radius: 3px; height: 16px; overflow: hidden; }
+.hbar .track > i { display: block; height: 100%; background: var(--accent-2); border-radius: 3px; }
+.hbar .val { color: var(--up); font-weight: 620; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) {
+  .hbar { grid-template-columns: 1fr auto; grid-template-areas: "lbl val" "track track"; gap: 3px 8px; }
+  .hbar .lbl { grid-area: lbl; }
+  .hbar .val { grid-area: val; }
+  .hbar .track { grid-area: track; }
+}
+
+/* CSS 柱状图：完全响应式，标签是真实文本，窄屏也不会被缩放成蚂蚁字。
+   数值提示走原生 title —— 自绘 tooltip 是 nowrap 的绝对定位盒子，首尾柱子
+   的提示框会横向溢出把整页撑宽（实测 +49px），不值得。 */
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 190px; margin-top: 16px; }
+.bars .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.bars .col > i { display: block; background: var(--accent-2); border-radius: 3px 3px 0 0; min-height: 2px; transition: background .12s; }
+.bars .col:hover > i { background: var(--accent); }
+.bars-x { display: flex; gap: 3px; margin-top: 6px; }
+.bars-x span {
+  flex: 1 1 0; min-width: 0; text-align: center; font-size: 11px; color: var(--text-3);
+  overflow: hidden; white-space: nowrap;
+}
+/* 窄屏下隔一个显示一个日期，避免糊成一团 */
+@media (max-width: 720px) { .bars-x span:nth-child(even) { visibility: hidden; } }
+
+/* ── 周报列表 ─────────────────────────────────────── */
+.reports { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.reports a {
+  display: flex; flex-direction: column; gap: 2px; padding: 11px 14px;
+  border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2);
+  color: var(--text); text-decoration: none; transition: border-color .12s, background .12s;
+}
+.reports a:hover { border-color: var(--border-2); background: var(--surface); text-decoration: none; }
+.reports .wk { font-weight: 620; font-size: 14px; }
+.reports .rg { font-size: 12.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+/* ── 工具栏 ───────────────────────────────────────── */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
+.toolbar input, .toolbar select {
+  font: inherit; font-size: 13.5px; padding: 7px 11px;
+  border: 1px solid var(--border-2); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text);
+}
+.toolbar input:focus, .toolbar select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.toolbar input { flex: 1 1 240px; min-width: 160px; }
+.toolbar .count { color: var(--text-3); font-size: 12.5px; margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ── 顶部锚点导航（B 骨：长页有方向） ─────────────── */
+.sitenav {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 14px 0; border-bottom: 1px solid var(--border); margin-bottom: 4px;
+  font-size: 12.5px;
+}
+.sitenav .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 13px; }
+.sitenav .brand .mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent-fill); color: #1b1a17; display: grid; place-items: center; font-weight: 800; }
+.sitenav .brand small { color: var(--text-3); font-size: 9.5px; letter-spacing: .12em; }
+.sitenav .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.sitenav .links a { color: var(--text-2); }
+.sitenav .links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.sitenav .src { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+/* ── 语言构成 ───────────────────────────────────────── */
+.langbars { display: grid; gap: 9px; margin-top: 8px; }
+.langrow { display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 12.5px; }
+.langrow .n { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.langrow .t { background: var(--surface-2); border-radius: 4px; height: 10px; overflow: hidden; }
+.langrow .t i { display: block; height: 100%; border-radius: 4px; background: color-mix(in srgb, var(--accent) 55%, var(--surface-2)); }
+.langrow .c { text-align: right; font-family: var(--mono); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--text-3); margin-top: 12px; }
+.chart-legend b { color: var(--text-2); font-family: var(--mono); font-weight: 600; }
+
+/* ── 折叠块 ───────────────────────────────────────── */
+details.fold { margin-top: 16px; }
+details.fold > summary {
+  cursor: pointer; list-style: none; user-select: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 14px 18px; font-size: 14.5px; font-weight: 600;
+  display: flex; align-items: center; gap: 9px; box-shadow: var(--shadow);
+}
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before {
+  content: "▸"; color: var(--text-3); font-weight: 400;
+  display: inline-block; transition: transform .15s ease;
+}
+details.fold[open] > summary::before { transform: rotate(90deg); }
+details.fold > summary:hover { border-color: var(--border-2); }
+details.fold > summary .hint { font-weight: 400; font-size: 12.5px; color: var(--text-3); }
+.fold-body { padding: 4px 0 2px; }
+.fold-body .scroll-x { border: 1px solid var(--border); border-radius: var(--r-sm); margin-top: 12px; max-height: 70vh; overflow-y: auto; }
+.fold-body table.data th { top: 0; }
+
+/* ── 周报的「数据质量」清单 ───────────────────────── */
+ul.quality { margin: 4px 0 0; padding-left: 22px; font-size: 13.5px; color: var(--text-2); }
+ul.quality > li { margin: 6px 0; }
+ul.quality ul { margin: 4px 0 0; padding-left: 20px; color: var(--text-3); font-size: 13px; }
+ul.quality ul li { margin: 2px 0; }
+
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 12.5px; }
+footer a { color: var(--text-2); }
+
+/* ── 窄屏 ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  body { padding: 0 14px 56px; }
+  .topbar { padding: 28px 0 8px; }
+  h1 { font-size: 32px; }
+  .lede { font-size: 15px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi .v { font-size: 22px; }
+  .panel { padding: 15px 15px 17px; }
+  .bars { height: 150px; }
+  .note { max-width: none; }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ── 打印 ─────────────────────────────────────────── */
+@media print { body { background: var(--bg); } }
+@media (prefers-color-scheme: dark) {
+:root {
+  --bg:          #0b0d10;
+  --surface:     #12161b;
+  --surface-2:   #171c23;
+  --border:      #232a33;
+  --border-2:    #313b47;
+  --text:        #e9edf2;
+  --text-2:      #cbd3dd;
+  --text-3:      #98a2b3;
+  --accent:      #ffd21e;
+  --accent-2:    #ffd21e;
+  --accent-fill: #ffd21e;
+  --accent-soft: rgba(255, 210, 30, .12);
+  --up:          #fbbf6b;
+  --up-soft:     rgba(251, 191, 107, .14);
+  --down:        #34d399;
+  --warn-bg:     #3a2a0c;
+  --warn-border: #7d5a1c;
+  --warn-text:   #f3cd8c;
+  --grid:        rgba(170, 166, 156, .16);
+  --shadow:      0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .28);
+  --head-bg:     rgba(11, 13, 16, .82);
+  --glow:        radial-gradient(900px 380px at 8% -12%, rgba(255, 210, 30, .06), transparent 60%),
+                 radial-gradient(700px 340px at 92% -4%, rgba(125, 211, 252, .05), transparent 55%);
+  --t-legendary: #ffd21e; --t-epic: #c99a5a; --t-rare: #6fb6d6;
+  --t-uncommon:  #6cc79a; --t-common: #8b9199;
+}
+}
+
+.sitenav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:12.5px}
+.sitenav .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;
+  color:var(--text)}
+.sitenav .brand:hover{text-decoration:none;color:var(--accent)}
+.sitenav .brand .mark{width:24px;height:24px;border-radius:7px;background:var(--accent-fill);
+  color:#1b1a17;display:grid;place-items:center;font-weight:800;flex:none}
+.sitenav .brand small{color:var(--text-3);font-size:9.5px;letter-spacing:.12em}
+.sitenav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.sitenav .links a{color:var(--text-2)}
+.sitenav .links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.sitenav .links a[aria-current="page"]{color:var(--accent);font-weight:650;text-decoration:none}
+.sitenav .src{font-family:var(--mono);font-size:11.5px;color:var(--text-3)}
+.sitenav .src:hover{color:var(--accent);text-decoration:none}
+/* 页内锚点：长页才有的第二行，弱于站点导航 */
+.anchors{display:flex;flex-wrap:wrap;gap:4px 14px;padding:9px 0 0;font-family:var(--mono);
+  font-size:11px;letter-spacing:.02em;color:var(--text-3)}
+.anchors a{color:var(--text-3)}
+.anchors a:hover{color:var(--accent);text-decoration:none}
+
+.wcards { display: grid; gap: 14px; margin-top: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+.wcard { --qc: var(--border-2); background: var(--surface); border: 1px solid var(--border);
+  border-top: 3px solid var(--qc); border-radius: 12px; padding: 13px 14px;
+  display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); }
+.wcard.a-成型 { --qc: var(--t-legendary); }
+.wcard.a-成长 { --qc: var(--t-epic); }
+.wcard.a-观察 { --qc: var(--t-rare); }
+.wcard.a-初现 { --qc: var(--t-uncommon); }
+.wcard.a-一瞥 { --qc: var(--t-common); }
+.wc-top { display: flex; align-items: center; gap: 8px; font-family: var(--mono);
+  font-size: 9.5px; color: var(--text-3); letter-spacing: .06em; }
+.wc-rank { color: var(--qc); font-weight: 700; }
+.wc-tier { color: var(--qc); }
+.wc-depth { margin-left: auto; }
+.wc-num { font-family: var(--mono); font-size: 27px; font-weight: 800; color: var(--up);
+  letter-spacing: -.03em; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.wc-cap { font-family: var(--mono); font-size: 8.5px; letter-spacing: .2em; color: var(--text-3); }
+.wc-spark svg { width: 100%; height: 26px; display: block; margin-top: 2px; }
+.wc-name { font-family: var(--mono); font-size: 12.5px; color: var(--text);
+  word-break: break-all; margin-top: 2px; }
+.wc-desc { margin: 0; font-size: 12px; line-height: 1.55; color: var(--text-2);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 37px; }
+.wc-meta { display: flex; flex-wrap: wrap; gap: 5px; font-family: var(--mono);
+  font-size: 9px; color: var(--text-3); }
+.wc-meta span { border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px;
+  background: var(--surface-2); }
+.wc-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 8px;
+  padding-top: 8px; border-top: 1px solid var(--border); font-family: var(--mono);
+  font-size: 10px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .wcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wc-num { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar"><h1>GitHub 星耀榜 · 2026-W48</h1><p class="note" style="margin:0 0 8px">统计周期 2026-11-23 ~ 2026-11-29（UTC+8）　·　数据截至 2026-11-30　·　快照覆盖 78 天</p><div class="meta"><span><a href="../index.html">← 返回看板</a></span></div></header><section class="panel"><div class="panel-head"><h2>本周十张卡 · Top 10</h2></div><p class="note">按本周新增星数排序。卡面颜色是<b>档案深度</b> —— 只说明我们追踪了它多久，不评价项目好坏。完整 20 名见下表。</p><div class="wcards"><article class="wcard a-成长"><div class="wc-top"><span class="wc-rank">#01</span><span class="wc-tier">成长</span><span class="wc-depth">档案 14 条</span></div><div class="wc-num">+9,555</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,19.3 33.3,16.0 50.0,12.8 66.7,9.5 83.3,6.5 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,19.3 33.3,16.0 50.0,12.8 66.7,9.5 83.3,6.5 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">elementalsouls/Claude-BugHunter</div><p class="wc-desc">一个用于漏洞挖掘和外部红队工作的 Claude Code 技能包——82 项技能、15 个斜杠命令、681 个披露报告模式（涵盖 24 个核心漏洞类别），以及企</p><div class="wc-meta"><span>Python</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 27,357</span><span>区间 6 天</span></div></article><article class="wcard a-观察"><div class="wc-top"><span class="wc-rank">#02</span><span class="wc-tier">观察</span><span class="wc-depth">档案 11 条</span></div><div class="wc-num">+5,384</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,18.9 33.3,15.3 50.0,12.1 66.7,8.8 83.3,6.3 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,18.9 33.3,15.3 50.0,12.1 66.7,8.8 83.3,6.3 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">XiaoYouChR/Ghost-Downloader-3</div><p class="wc-desc">The only downloader you need. 下载器的集大成者。</p><div class="wc-meta"><span>Python</span><span>其他</span></div><div class="wc-foot"><span>总星 20,520</span><span>区间 6 天</span></div></article><article class="wcard a-观察"><div class="wc-top"><span class="wc-rank">#03</span><span class="wc-tier">观察</span><span class="wc-depth">档案 11 条</span></div><div class="wc-num">+5,298</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,20.1 33.3,16.4 50.0,12.3 66.7,9.0 83.3,6.3 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,20.1 33.3,16.4 50.0,12.3 66.7,9.0 83.3,6.3 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">firecrawl/firecrawl</div><p class="wc-desc">Knowledge infrastructure to make your agents smarter. Search, scrape and access …</p><div class="wc-meta"><span>TypeScript</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 212,333</span><span>区间 6 天</span></div></article><article class="wcard a-成长"><div class="wc-top"><span class="wc-rank">#04</span><span class="wc-tier">成长</span><span class="wc-depth">档案 26 条</span></div><div class="wc-num">+4,990</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,19.8 33.3,17.0 50.0,13.9 66.7,10.4 83.3,7.2 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,19.8 33.3,17.0 50.0,13.9 66.7,10.4 83.3,7.2 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">obra/superpowers</div><p class="wc-desc">有效的代理技能框架和软件开发方法。</p><div class="wc-meta"><span>Shell</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 329,154</span><span>区间 6 天</span></div></article><article class="wcard a-成长"><div class="wc-top"><span class="wc-rank">#05</span><span class="wc-tier">成长</span><span class="wc-depth">档案 19 条</span></div><div class="wc-num">+4,786</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,19.5 33.3,15.0 50.0,11.6 66.7,8.7 83.3,6.2 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,19.5 33.3,15.0 50.0,11.6 66.7,8.7 83.3,6.2 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">HKUDS/CLI-Anything</div><p class="wc-desc">&quot;CLI-Anything: Making ALL Software Agent-Native&quot; -- CLI-Hub: https://clianything…</p><div class="wc-meta"><span>Python</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 67,566</span><span>区间 6 天</span></div></article><article class="wcard a-观察"><div class="wc-top"><span class="wc-rank">#06</span><span class="wc-tier">观察</span><span class="wc-depth">档案 12 条</span></div><div class="wc-num">+4,719</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,19.0 33.3,15.3 50.0,12.0 66.7,8.8 83.3,6.2 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,19.0 33.3,15.3 50.0,12.0 66.7,8.8 83.3,6.2 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">zhouxiaoka/autoclip</div><p class="wc-desc">AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp; MCP se…</p><div class="wc-meta"><span>Python</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 18,147</span><span>区间 6 天</span></div></article><article class="wcard a-成型"><div class="wc-top"><span class="wc-rank">#07</span><span class="wc-tier">成型</span><span class="wc-depth">档案 78 条</span></div><div class="wc-num">+4,655</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,20.5 33.3,15.8 50.0,11.9 66.7,8.4 83.3,6.0 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,20.5 33.3,15.8 50.0,11.9 66.7,8.4 83.3,6.0 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">cathrynlavery/diagram-design</div><p class="wc-desc">面向 Claude Code、Codex 与 Pi 的 38 种编辑级图表版式，自包含 HTML + SVG，无阴影、不用 Mermaid</p><div class="wc-meta"><span>HTML</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 74,948</span><span>区间 6 天</span></div></article><article class="wcard a-观察"><div class="wc-top"><span class="wc-rank">#08</span><span class="wc-tier">观察</span><span class="wc-depth">档案 11 条</span></div><div class="wc-num">+4,650</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,19.2 33.3,15.6 50.0,13.0 66.7,10.7 83.3,6.9 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,19.2 33.3,15.6 50.0,13.0 66.7,10.7 83.3,6.9 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">mjmirza/app-store-compliance</div><p class="wc-desc">Avoid common App Store and Google Play rejections. Open playbook and pre-submiss…</p><div class="wc-meta"><span>Shell</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 8,629</span><span>区间 6 天</span></div></article><article class="wcard a-成型"><div class="wc-top"><span class="wc-rank">#09</span><span class="wc-tier">成型</span><span class="wc-depth">档案 78 条</span></div><div class="wc-num">+4,316</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,19.2 33.3,15.7 50.0,12.5 66.7,9.3 83.3,6.3 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,19.2 33.3,15.7 50.0,12.5 66.7,9.3 83.3,6.3 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">mattpocock/skills</div><p class="wc-desc">面向真正工程师的技能集，直接来自作者的 .agents 目录</p><div class="wc-meta"><span>Shell</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 334,804</span><span>区间 6 天</span></div></article><article class="wcard a-成长"><div class="wc-top"><span class="wc-rank">#10</span><span class="wc-tier">成长</span><span class="wc-depth">档案 14 条</span></div><div class="wc-num">+4,166</div><div class="wc-cap">本周新增星数</div><div class="wc-spark"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 0.0,24.0 16.7,19.9 33.3,16.3 50.0,12.2 66.7,9.1 83.3,6.3 100.0,4.0 100,26" fill="var(--up-soft)"/><polyline points="0.0,24.0 16.7,19.9 33.3,16.3 50.0,12.2 66.7,9.1 83.3,6.3 100.0,4.0" fill="none" stroke="var(--up)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="wc-name">mvanhorn/last30days-skill</div><p class="wc-desc">AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymark…</p><div class="wc-meta"><span>Python</span><span>Agent Skill</span></div><div class="wc-foot"><span>总星 76,877</span><span>区间 6 天</span></div></article></div></section><section class="panel"><div class="panel-head"><h2>本周新增 Star Top 20</h2></div><div class="scroll-x"><table class="data compact"><thead><tr><th>#</th><th>项目</th><th class="num">本周新增</th><th class="num">总星</th><th>语言</th><th>分类</th><th>一句话</th></tr></thead><tbody>
+<tr><td class="rank">1</td><td><a class="repo" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">elementalsouls/Claude-BugHunter<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+9,555</span></td><td class="num">27,357</td><td>Python</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">一个用于漏洞挖掘和外部红队工作的 Claude Code 技能包——82 项技能、15 个斜杠命令、681 个披露报告模式（涵盖 24 个核…</span></td></tr>
+<tr><td class="rank">2</td><td><a class="repo" href="https://github.com/XiaoYouChR/Ghost-Downloader-3" target="_blank" rel="noopener">XiaoYouChR/Ghost-Downloader-3<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+5,384</span></td><td class="num">20,520</td><td>Python</td><td><span class="tag plain">其他</span></td><td><span class="muted">The only downloader you need. 下载器的集大成者。</span></td></tr>
+<tr><td class="rank">3</td><td><a class="repo" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">firecrawl/firecrawl<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+5,298</span></td><td class="num">212,333</td><td>TypeScript</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">Knowledge infrastructure to make your agents smarter. Search, scrape a…</span></td></tr>
+<tr><td class="rank">4</td><td><a class="repo" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+4,990</span></td><td class="num">329,154</td><td>Shell</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">有效的代理技能框架和软件开发方法。</span></td></tr>
+<tr><td class="rank">5</td><td><a class="repo" href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">HKUDS/CLI-Anything<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+4,786</span></td><td class="num">67,566</td><td>Python</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">&quot;CLI-Anything: Making ALL Software Agent-Native&quot; -- CLI-Hub: https://c…</span></td></tr>
+<tr><td class="rank">6</td><td><a class="repo" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">zhouxiaoka/autoclip<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+4,719</span></td><td class="num">18,147</td><td>Python</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">AutoClip｜The open-source OpusClip alternative — local-first AI clippin…</span></td></tr>
+<tr><td class="rank">7</td><td><a class="repo" href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+4,655</span></td><td class="num">74,948</td><td>HTML</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">面向 Claude Code、Codex 与 Pi 的 38 种编辑级图表版式，自包含 HTML + SVG，无阴影、不用 Mermaid</span></td></tr>
+<tr><td class="rank">8</td><td><a class="repo" href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noopener">mjmirza/app-store-compliance<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+4,650</span></td><td class="num">8,629</td><td>Shell</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">Avoid common App Store and Google Play rejections. Open playbook and p…</span></td></tr>
+<tr><td class="rank">9</td><td><a class="repo" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+4,316</span></td><td class="num">334,804</td><td>Shell</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">面向真正工程师的技能集，直接来自作者的 .agents 目录</span></td></tr>
+<tr><td class="rank">10</td><td><a class="repo" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+4,166</span></td><td class="num">76,877</td><td>Python</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">AI agent skill that researches any topic across Reddit, X, YouTube, HN…</span></td></tr>
+<tr><td class="rank">11</td><td><a class="repo" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,952</span></td><td class="num">200,837</td><td>JavaScript</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">让 AI 智能体像房间里最懒的资深工程师那样思考：最好的代码是你从没写过的代码</span></td></tr>
+<tr><td class="rank">12</td><td><a class="repo" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener">jingyaogong/minimind<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,935</span></td><td class="num">72,578</td><td>Python</td><td><span class="tag plain">模型与训练</span></td><td><span class="muted">🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.</span></td></tr>
+<tr><td class="rank">13</td><td><a class="repo" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">heygen-com/hyperframes<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,832</span></td><td class="num">92,112</td><td>TypeScript</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">写 HTML、渲染视频，为智能体而生</span></td></tr>
+<tr><td class="rank">14</td><td><a class="repo" href="https://github.com/Hut-hzf/ung220z-tool" target="_blank" rel="noopener">Hut-hzf/ung220z-tool<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,530</span></td><td class="num">5,893</td><td>Python</td><td><span class="tag plain">开发工具</span></td><td><span class="muted">ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，…</span></td></tr>
+<tr><td class="rank">15</td><td><a class="repo" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">pbakaus/impeccable<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,518</span></td><td class="num">118,542</td><td>Rust</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">让您的人工智能更好地进行设计的设计语言。</span></td></tr>
+<tr><td class="rank">16</td><td><a class="repo" href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">affaan-m/ECC<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,480</span></td><td class="num">312,509</td><td>JavaScript</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">智能体运行框架的性能优化系统：技能、直觉、记忆与安全，面向各类编程智能体</span></td></tr>
+<tr><td class="rank">17</td><td><a class="repo" href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">debpalash/VoiceStudio<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,334</span></td><td class="num">119,850</td><td>Python</td><td><span class="tag plain">媒体生成</span></td><td><span class="muted">开源全本地的 ElevenLabs 替代：声音克隆、设计、视频配音与有声书，支持 646 种语言</span></td></tr>
+<tr><td class="rank">18</td><td><a class="repo" href="https://github.com/erkamyaman/rust-anything" target="_blank" rel="noopener">erkamyaman/rust-anything<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,156</span></td><td class="num">11,154</td><td>Rust</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">Rewrite your app in Rust, piece by piece, checked against the original…</span></td></tr>
+<tr><td class="rank">19</td><td><a class="repo" href="https://github.com/toeverything/AFFiNE" target="_blank" rel="noopener">toeverything/AFFiNE<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+3,098</span></td><td class="num">79,917</td><td>TypeScript</td><td><span class="tag plain">本地优先</span></td><td><span class="muted">There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is…</span></td></tr>
+<tr><td class="rank">20</td><td><a class="repo" href="https://github.com/EL4CTEO/fast-anything" target="_blank" rel="noopener">EL4CTEO/fast-anything<span class="ext" aria-hidden="true">↗</span></a></td><td class="num"><span class="up">+2,804</span></td><td class="num">4,704</td><td>Rust</td><td><span class="tag plain">Agent Skill</span></td><td><span class="muted">Don&#x27;t rewrite it in Rust. Rewrite the 5% that&#x27;s slow: profile your app…</span></td></tr>
+</tbody></table></div></section><section class="panel"><h2>增长分布</h2><p class="note">Top 12 的本周新增 Star。横向条形，不需要任何脚本。</p><div class="hbars"><div class="hbar" title="elementalsouls/Claude-BugHunter　+9,555 stars"><span class="lbl">elementalsouls/Claude-BugHunter</span><span class="track"><i style="width:100.00%"></i></span><span class="val">+9,555</span></div><div class="hbar" title="XiaoYouChR/Ghost-Downloader-3　+5,384 stars"><span class="lbl">XiaoYouChR/Ghost-Downloader-3</span><span class="track"><i style="width:56.35%"></i></span><span class="val">+5,384</span></div><div class="hbar" title="firecrawl/firecrawl　+5,298 stars"><span class="lbl">firecrawl/firecrawl</span><span class="track"><i style="width:55.45%"></i></span><span class="val">+5,298</span></div><div class="hbar" title="obra/superpowers　+4,990 stars"><span class="lbl">obra/superpowers</span><span class="track"><i style="width:52.22%"></i></span><span class="val">+4,990</span></div><div class="hbar" title="HKUDS/CLI-Anything　+4,786 stars"><span class="lbl">HKUDS/CLI-Anything</span><span class="track"><i style="width:50.09%"></i></span><span class="val">+4,786</span></div><div class="hbar" title="zhouxiaoka/autoclip　+4,719 stars"><span class="lbl">zhouxiaoka/autoclip</span><span class="track"><i style="width:49.39%"></i></span><span class="val">+4,719</span></div><div class="hbar" title="cathrynlavery/diagram-design　+4,655 stars"><span class="lbl">cathrynlavery/diagram-design</span><span class="track"><i style="width:48.72%"></i></span><span class="val">+4,655</span></div><div class="hbar" title="mjmirza/app-store-compliance　+4,650 stars"><span class="lbl">mjmirza/app-store-compliance</span><span class="track"><i style="width:48.67%"></i></span><span class="val">+4,650</span></div><div class="hbar" title="mattpocock/skills　+4,316 stars"><span class="lbl">mattpocock/skills</span><span class="track"><i style="width:45.17%"></i></span><span class="val">+4,316</span></div><div class="hbar" title="mvanhorn/last30days-skill　+4,166 stars"><span class="lbl">mvanhorn/last30days-skill</span><span class="track"><i style="width:43.60%"></i></span><span class="val">+4,166</span></div><div class="hbar" title="DietrichGebert/ponytail　+3,952 stars"><span class="lbl">DietrichGebert/ponytail</span><span class="track"><i style="width:41.36%"></i></span><span class="val">+3,952</span></div><div class="hbar" title="jingyaogong/minimind　+3,935 stars"><span class="lbl">jingyaogong/minimind</span><span class="track"><i style="width:41.18%"></i></span><span class="val">+3,935</span></div></div></section><section class="panel"><div class="panel-head"><h2>新项目榜（周期内创建）</h2></div><p class="note">口径不同：衡量新项目起跑速度，不是存量增长。</p><div class="scroll-x"><table class="data compact"><thead><tr><th>#</th><th>项目</th><th class="num">当前星数</th><th>创建日期</th><th>语言</th><th>分类</th></tr></thead><tbody>
+<tr><td class="rank">1</td><td><a class="repo" href="https://github.com/Marvisak/VIctory" target="_blank" rel="noopener">Marvisak/VIctory<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">14,405</td><td>2026-11-23</td><td>Rust</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">2</td><td><a class="repo" href="https://github.com/trustno1-coder/VIctory-NVIDIA" target="_blank" rel="noopener">trustno1-coder/VIctory-NVIDIA<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">9,498</td><td>2026-11-25</td><td>Rust</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">3</td><td><a class="repo" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">alesha-pro/llm.asm<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">3,730</td><td>2026-11-25</td><td>Python</td><td><span class="tag plain">模型与训练</span></td></tr>
+<tr><td class="rank">4</td><td><a class="repo" href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">nexu-io/opengame<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">3,609</td><td>2026-11-25</td><td>TypeScript</td><td><span class="tag plain">Agent Skill</span></td></tr>
+<tr><td class="rank">5</td><td><a class="repo" href="https://github.com/ProjectLeonida/mandy" target="_blank" rel="noopener">ProjectLeonida/mandy<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">3,551</td><td>2026-11-23</td><td>Python</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">6</td><td><a class="repo" href="https://github.com/fxceless/victory-fork" target="_blank" rel="noopener">fxceless/victory-fork<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">3,399</td><td>2026-11-24</td><td>Rust</td><td><span class="tag plain">可视化</span></td></tr>
+<tr><td class="rank">7</td><td><a class="repo" href="https://github.com/Reukix/Reloc" target="_blank" rel="noopener">Reukix/Reloc<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">3,388</td><td>2026-11-25</td><td>Swift</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">8</td><td><a class="repo" href="https://github.com/Belobug/VIctory-Belobug-AMD" target="_blank" rel="noopener">Belobug/VIctory-Belobug-AMD<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">3,139</td><td>2026-11-25</td><td>Rust</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">9</td><td><a class="repo" href="https://github.com/DeadInternetStudios/100x-engineer-skill" target="_blank" rel="noopener">DeadInternetStudios/100x-engineer-skill<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">2,331</td><td>2026-11-23</td><td>JavaScript</td><td><span class="tag plain">Agent Skill</span></td></tr>
+<tr><td class="rank">10</td><td><a class="repo" href="https://github.com/gary23w/f-ck_data_brokers" target="_blank" rel="noopener">gary23w/f-ck_data_brokers<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">2,009</td><td>2026-11-26</td><td>Python</td><td><span class="tag plain">开发工具</span></td></tr>
+<tr><td class="rank">11</td><td><a class="repo" href="https://github.com/avatarmanz/VIctory-7900XTX" target="_blank" rel="noopener">avatarmanz/VIctory-7900XTX<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,853</td><td>2026-11-25</td><td>Rust</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">12</td><td><a class="repo" href="https://github.com/Leaf82770/windows-mica-backdrop-customizer" target="_blank" rel="noopener">Leaf82770/windows-mica-backdrop-customizer<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,844</td><td>2026-11-27</td><td>C#</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">13</td><td><a class="repo" href="https://github.com/quartzdev666/windows-pdf-editor" target="_blank" rel="noopener">quartzdev666/windows-pdf-editor<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,811</td><td>2026-11-27</td><td>Python</td><td><span class="tag plain">开发工具</span></td></tr>
+<tr><td class="rank">14</td><td><a class="repo" href="https://github.com/Codelab781/windows-clipboard-sync-manager" target="_blank" rel="noopener">Codelab781/windows-clipboard-sync-manager<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,776</td><td>2026-11-27</td><td>C#</td><td><span class="tag plain">媒体生成</span></td></tr>
+<tr><td class="rank">15</td><td><a class="repo" href="https://github.com/ZigZagBoi1/ScarlettPort" target="_blank" rel="noopener">ZigZagBoi1/ScarlettPort<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,729</td><td>2026-11-24</td><td>Rust</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">16</td><td><a class="repo" href="https://github.com/hollow-445/windows-keyboard-manager" target="_blank" rel="noopener">hollow-445/windows-keyboard-manager<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,709</td><td>2026-11-27</td><td>Haskell</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">17</td><td><a class="repo" href="https://github.com/Quill400/windows-image-viewer" target="_blank" rel="noopener">Quill400/windows-image-viewer<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,659</td><td>2026-11-27</td><td>C++</td><td><span class="tag plain">媒体生成</span></td></tr>
+<tr><td class="rank">18</td><td><a class="repo" href="https://github.com/riveran0226/windows-explorer-blur-mica" target="_blank" rel="noopener">riveran0226/windows-explorer-blur-mica<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,612</td><td>2026-11-27</td><td>C++</td><td><span class="tag plain">开发工具</span></td></tr>
+<tr><td class="rank">19</td><td><a class="repo" href="https://github.com/mist-8659/windows-mouse-keyboard-sharing-kvm" target="_blank" rel="noopener">mist-8659/windows-mouse-keyboard-sharing-kvm<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,602</td><td>2026-11-27</td><td>C++</td><td><span class="tag plain">其他</span></td></tr>
+<tr><td class="rank">20</td><td><a class="repo" href="https://github.com/Pixel679-cmyk/windows-titlebar-blur-customizer" target="_blank" rel="noopener">Pixel679-cmyk/windows-titlebar-blur-customizer<span class="ext" aria-hidden="true">↗</span></a></td><td class="num">1,505</td><td>2026-11-26</td><td>C++</td><td><span class="tag plain">其他</span></td></tr>
+</tbody></table></div></section><section class="panel"><div class="panel-head"><h2>分类透视</h2></div><div class="scroll-x"><table class="data compact"><thead><tr><th>分类</th><th class="num">数量</th><th class="num">占比</th></tr></thead><tbody>
+<tr><td>Agent Skill</td><td class="num">15</td><td class="num">75%</td></tr>
+<tr><td>其他</td><td class="num">1</td><td class="num">5%</td></tr>
+<tr><td>模型与训练</td><td class="num">1</td><td class="num">5%</td></tr>
+<tr><td>开发工具</td><td class="num">1</td><td class="num">5%</td></tr>
+<tr><td>媒体生成</td><td class="num">1</td><td class="num">5%</td></tr>
+<tr><td>本地优先</td><td class="num">1</td><td class="num">5%</td></tr>
+</tbody></table></div></section><section class="panel"><div class="panel-head"><h2>数据质量</h2></div><ul class="quality"><li>快照覆盖 <b>78 天</b>（2026-09-14 ~ 2026-11-30），累计 61,580 条记录</li><li>增量时间跨度上限 <b>10 天</b>，超出即剔除</li><li>无仓库因跨度超限被剔除</li><li>未发现疑似刷星迹象</li></ul></section><footer>本报告由 star-pulse 自动生成。所有数值来自每日快照相减，未经任何模型改写；分类与文字描述仅用于可读性，不影响排名。</footer>
+</div>
+</body>
+</html>

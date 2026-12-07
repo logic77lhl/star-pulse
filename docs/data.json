@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T09:37:16+08:00",
+ "generated_at": "2026-12-07T09:50:56+08:00",
  "tz_offset_hours": 8,
  "snapshot_dates": [
   "2026-09-14",
@@ -84,10 +84,11 @@
   "2026-12-03",
   "2026-12-04",
   "2026-12-05",
-  "2026-12-06"
+  "2026-12-06",
+  "2026-12-07"
  ],
- "tracked_repos": 9357,
- "latest_date": "2026-12-06",
+ "tracked_repos": 9385,
+ "latest_date": "2026-12-07",
  "daily_summary": [
   {
    "date": "2026-09-14",
@@ -1001,198 +1002,209 @@
    "top_delta": 2013,
    "new_repos": 28,
    "prev": "2026-12-05"
+  },
+  {
+   "date": "2026-12-07",
+   "repos": 800,
+   "is_first": false,
+   "total_gain": 31546,
+   "gainers": 259,
+   "top_name": "larpcity/larp",
+   "top_delta": 3787,
+   "new_repos": 31,
+   "prev": "2026-12-06"
   }
  ],
  "cumulative_top": [
   {
-   "full_name": "debpalash/VoiceStudio",
-   "delta": 96129,
-   "stars": 123557,
-   "language": "Python"
-  },
-  {
    "full_name": "mattpocock/skills",
-   "delta": 79045,
-   "stars": 340516,
+   "delta": 79819,
+   "stars": 341290,
    "language": "Shell"
   },
   {
    "full_name": "eternity4719/HowToLiveBetter",
-   "delta": 78329,
-   "stars": 78544,
+   "delta": 78391,
+   "stars": 78606,
    "language": "HTML"
   },
   {
    "full_name": "DietrichGebert/ponytail",
-   "delta": 67873,
-   "stars": 205440,
+   "delta": 68418,
+   "stars": 205985,
    "language": "JavaScript"
   },
   {
    "full_name": "affaan-m/ECC",
-   "delta": 59278,
-   "stars": 317159,
+   "delta": 59863,
+   "stars": 317744,
    "language": "JavaScript"
   },
   {
    "full_name": "heygen-com/hyperframes",
-   "delta": 46554,
-   "stars": 96270,
+   "delta": 46984,
+   "stars": 96700,
    "language": "TypeScript"
   },
   {
    "full_name": "tt-a1i/archify",
-   "delta": 42575,
-   "stars": 103735,
+   "delta": 43445,
+   "stars": 104605,
    "language": "JavaScript"
   },
   {
    "full_name": "cathrynlavery/diagram-design",
-   "delta": 40201,
-   "stars": 79569,
+   "delta": 40563,
+   "stars": 79931,
    "language": "HTML"
   },
   {
    "full_name": "bilawalsidhu/gods-eye-view",
-   "delta": 35879,
-   "stars": 68223,
+   "delta": 35995,
+   "stars": 68339,
    "language": "JavaScript"
   },
   {
    "full_name": "alibaba/open-code-review",
-   "delta": 34572,
-   "stars": 58376,
+   "delta": 34664,
+   "stars": 58468,
    "language": "Go"
+  },
+  {
+   "full_name": "JustVugg/colibri",
+   "delta": 24832,
+   "stars": 55128,
+   "language": "C"
   }
  ],
- "cumulative_comparable": 201,
+ "cumulative_comparable": 200,
  "daily_top": [
+  {
+   "full_name": "larpcity/larp",
+   "language": "HLSL",
+   "delta": 3787,
+   "stars": 5975
+  },
+  {
+   "full_name": "Niko1221/Strata",
+   "language": "C++",
+   "delta": 1969,
+   "stars": 54002
+  },
   {
    "full_name": "wrong-nebula/forma",
    "language": "Rust",
-   "delta": 2013,
-   "stars": 9846
+   "delta": 1459,
+   "stars": 11305
   },
   {
-   "full_name": "openai/mcpfs",
-   "language": "Rust",
-   "delta": 1457,
-   "stars": 1714
+   "full_name": "ibelick/skills",
+   "language": "Markdown",
+   "delta": 1332,
+   "stars": 1807
   },
   {
    "full_name": "thesysdev/openui",
    "language": "TypeScript",
-   "delta": 995,
-   "stars": 18246
+   "delta": 1122,
+   "stars": 19368
+  },
+  {
+   "full_name": "tt-a1i/archify",
+   "language": "JavaScript",
+   "delta": 870,
+   "stars": 104605
+  },
+  {
+   "full_name": "openai/mcpfs",
+   "language": "Rust",
+   "delta": 867,
+   "stars": 2581
   },
   {
    "full_name": "mattpocock/skills",
    "language": "Shell",
-   "delta": 921,
-   "stars": 340516
+   "delta": 774,
+   "stars": 341290
   },
   {
-   "full_name": "rinbayconra1977/mit-institute-free-ai-api",
-   "language": null,
-   "delta": 709,
-   "stars": 1035
+   "full_name": "mxhm11cr/WSM",
+   "language": "C++",
+   "delta": 728,
+   "stars": 4491
   },
   {
-   "full_name": "okimesem1983/blender-ai-mcp-addon",
-   "language": null,
-   "delta": 692,
-   "stars": 1018
-  },
-  {
-   "full_name": "debpalash/VoiceStudio",
-   "language": "Python",
-   "delta": 610,
-   "stars": 123557
-  },
-  {
-   "full_name": "Infisical/infisical",
-   "language": "TypeScript",
-   "delta": 589,
-   "stars": 31985
-  },
-  {
-   "full_name": "affaan-m/ECC",
-   "language": "JavaScript",
-   "delta": 537,
-   "stars": 317159
-  },
-  {
-   "full_name": "DietrichGebert/ponytail",
-   "language": "JavaScript",
-   "delta": 536,
-   "stars": 205440
+   "full_name": "google-deepmind/formal-papers",
+   "language": "Lean",
+   "delta": 655,
+   "stars": 911
   }
  ],
  "narration": {
   "_warm": true,
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "window": [
    "2026-09-14",
-   "2026-12-06"
+   "2026-12-07"
   ],
   "takeaways": {
    "today": {
     "key": "today",
-    "text": "今天全网新增 +24,840 颗星，低于 82 天均值（+43,253）；在已记录的 82 天里排第 78。最热闹的一天是 2026-10-13（+120,528）。",
+    "text": "今天全网新增 +31,546 颗星，低于 83 天均值（+43,112）；在已记录的 83 天里排第 62。最热闹的一天是 2026-10-13（+120,528）。",
     "facts": {
-     "total_gain": 24840,
-     "avg_gain": 43253,
-     "days": 82,
-     "rank_by_gain": 78,
-     "wow_pct": -3,
-     "gainers": 255,
+     "total_gain": 31546,
+     "avg_gain": 43112,
+     "days": 83,
+     "rank_by_gain": 62,
+     "wow_pct": 27,
+     "gainers": 259,
      "peak_date": "2026-10-13",
      "peak_gain": 120528
     }
    },
    "daily_top": {
     "key": "daily_top",
-    "text": "今天涨得最快的是 wrong-nebula/forma，+2,013；其次是 openai/mcpfs，+1,457。头名只占当日增量的 8%，涨得相当分散。",
+    "text": "今天涨得最快的是 larpcity/larp，+3,787；其次是 Niko1221/Strata，+1,969。头名只占当日增量的 12%，涨得相当分散。",
     "facts": {
-     "leader": "wrong-nebula/forma",
-     "leader_delta": 2013,
-     "runner_up": "openai/mcpfs",
-     "runner_up_delta": 1457,
-     "leader_share_pct": 8,
-     "total_gain": 24840
+     "leader": "larpcity/larp",
+     "leader_delta": 3787,
+     "runner_up": "Niko1221/Strata",
+     "runner_up_delta": 1969,
+     "leader_share_pct": 12,
+     "total_gain": 31546
     }
    },
    "cumulative_top": {
     "key": "cumulative_top",
-    "text": "2026-09-14 到 2026-12-06 这段时间，debpalash/VoiceStudio 累计涨了 +96,129，是榜首；mattpocock/skills 以 +79,045 紧随其后。这个榜只算两端都有快照的 201 个仓库，窗口对所有人一致。",
+    "text": "2026-09-14 到 2026-12-07 这段时间，mattpocock/skills 累计涨了 +79,819，是榜首；eternity4719/HowToLiveBetter 以 +78,391 紧随其后。这个榜只算两端都有快照的 200 个仓库，窗口对所有人一致。",
     "facts": {
-     "leader": "debpalash/VoiceStudio",
-     "leader_delta": 96129,
-     "runner_up": "mattpocock/skills",
-     "runner_up_delta": 79045,
-     "comparable": 201,
+     "leader": "mattpocock/skills",
+     "leader_delta": 79819,
+     "runner_up": "eternity4719/HowToLiveBetter",
+     "runner_up_delta": 78391,
+     "comparable": 200,
      "start": "2026-09-14",
-     "end": "2026-12-06"
+     "end": "2026-12-07"
     }
    },
    "breadth": {
     "key": "breadth",
-    "text": "今天有 255 个项目在涨，占追踪池的 32%。",
+    "text": "今天有 259 个项目在涨，占追踪池的 32%。",
     "facts": {
-     "gainers": 255,
-     "tracked": 798,
+     "gainers": 259,
+     "tracked": 800,
      "gainers_pct": 32
     }
    },
    "languages": {
     "key": "languages",
-    "text": "追踪的 798 个项目里，Rust 最多，439 个，占 55%；其次是 Python（110）。",
+    "text": "追踪的 800 个项目里，Rust 最多，437 个，占 55%；其次是 Python（111）。",
     "facts": {
      "top": "Rust",
-     "top_n": 439,
+     "top_n": 437,
      "top_pct": 55,
-     "distinct": 29,
-     "total_repos": 798
+     "distinct": 28,
+     "total_repos": 800
     }
    }
   },

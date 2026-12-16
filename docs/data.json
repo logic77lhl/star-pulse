@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T22:59:13+08:00",
+ "generated_at": "2026-12-16T17:12:31+08:00",
  "tz_offset_hours": 8,
  "snapshot_dates": [
   "2026-09-14",
@@ -93,10 +93,11 @@
   "2026-12-12",
   "2026-12-13",
   "2026-12-14",
-  "2026-12-15"
+  "2026-12-15",
+  "2026-12-16"
  ],
- "tracked_repos": 10562,
- "latest_date": "2026-12-15",
+ "tracked_repos": 10583,
+ "latest_date": "2026-12-16",
  "daily_summary": [
   {
    "date": "2026-09-14",
@@ -1013,21 +1014,21 @@
   },
   {
    "date": "2026-12-07",
-   "repos": 800,
+   "repos": 799,
    "is_first": false,
    "total_gain": 31546,
    "gainers": 259,
    "top_name": "larpcity/larp",
    "top_delta": 3787,
-   "new_repos": 31,
+   "new_repos": 30,
    "prev": "2026-12-06"
   },
   {
    "date": "2026-12-08",
-   "repos": 800,
+   "repos": 799,
    "is_first": false,
-   "total_gain": 45329,
-   "gainers": 274,
+   "total_gain": 45287,
+   "gainers": 273,
    "top_name": "larpcity/larp",
    "top_delta": 3954,
    "new_repos": 34,
@@ -1035,21 +1036,21 @@
   },
   {
    "date": "2026-12-09",
-   "repos": 800,
+   "repos": 798,
    "is_first": false,
-   "total_gain": 29088,
-   "gainers": 259,
+   "total_gain": 29083,
+   "gainers": 258,
    "top_name": "larpcity/larp",
    "top_delta": 2498,
-   "new_repos": 139,
+   "new_repos": 138,
    "prev": "2026-12-08"
   },
   {
    "date": "2026-12-10",
-   "repos": 800,
+   "repos": 798,
    "is_first": false,
-   "total_gain": 36876,
-   "gainers": 313,
+   "total_gain": 36854,
+   "gainers": 311,
    "top_name": "RitOnchain/awesome-claude-trading",
    "top_delta": 2738,
    "new_repos": 345,
@@ -1057,10 +1058,10 @@
   },
   {
    "date": "2026-12-11",
-   "repos": 800,
+   "repos": 798,
    "is_first": false,
-   "total_gain": 37417,
-   "gainers": 405,
+   "total_gain": 37394,
+   "gainers": 403,
    "top_name": "tiann/iDroid",
    "top_delta": 3519,
    "new_repos": 213,
@@ -1068,10 +1069,10 @@
   },
   {
    "date": "2026-12-12",
-   "repos": 800,
+   "repos": 798,
    "is_first": false,
-   "total_gain": 38270,
-   "gainers": 473,
+   "total_gain": 38249,
+   "gainers": 471,
    "top_name": "tiann/iDroid",
    "top_delta": 2656,
    "new_repos": 57,
@@ -1079,10 +1080,10 @@
   },
   {
    "date": "2026-12-13",
-   "repos": 800,
+   "repos": 798,
    "is_first": false,
-   "total_gain": 32354,
-   "gainers": 451,
+   "total_gain": 32345,
+   "gainers": 449,
    "top_name": "wrong-nebula/sculta",
    "top_delta": 2430,
    "new_repos": 52,
@@ -1090,10 +1091,10 @@
   },
   {
    "date": "2026-12-14",
-   "repos": 800,
+   "repos": 798,
    "is_first": false,
-   "total_gain": 42649,
-   "gainers": 473,
+   "total_gain": 42627,
+   "gainers": 471,
    "top_name": "wrong-nebula/sculta",
    "top_delta": 3519,
    "new_repos": 102,
@@ -1101,206 +1102,217 @@
   },
   {
    "date": "2026-12-15",
-   "repos": 800,
+   "repos": 798,
    "is_first": false,
-   "total_gain": 47881,
-   "gainers": 336,
+   "total_gain": 47867,
+   "gainers": 334,
    "top_name": "heygen-com/hyperframes",
    "top_delta": 3667,
    "new_repos": 325,
    "prev": "2026-12-14"
+  },
+  {
+   "date": "2026-12-16",
+   "repos": 798,
+   "is_first": false,
+   "total_gain": 34095,
+   "gainers": 325,
+   "top_name": "walidboulanouar/freefall",
+   "top_delta": 8589,
+   "new_repos": 33,
+   "prev": "2026-12-15"
   }
  ],
  "cumulative_top": [
   {
    "full_name": "debpalash/VoiceStudio",
-   "delta": 100889,
-   "stars": 128317,
+   "delta": 101231,
+   "stars": 128659,
    "language": "Python"
   },
   {
    "full_name": "mattpocock/skills",
-   "delta": 86405,
-   "stars": 347876,
+   "delta": 87341,
+   "stars": 348812,
    "language": "Shell"
   },
   {
    "full_name": "eternity4719/HowToLiveBetter",
-   "delta": 79092,
-   "stars": 79307,
+   "delta": 79161,
+   "stars": 79376,
    "language": "HTML"
   },
   {
    "full_name": "DietrichGebert/ponytail",
-   "delta": 76071,
-   "stars": 213638,
+   "delta": 76684,
+   "stars": 214251,
    "language": "JavaScript"
   },
   {
    "full_name": "affaan-m/ECC",
-   "delta": 65354,
-   "stars": 323235,
+   "delta": 65803,
+   "stars": 323684,
    "language": "JavaScript"
   },
   {
    "full_name": "heygen-com/hyperframes",
-   "delta": 56333,
-   "stars": 106049,
+   "delta": 57853,
+   "stars": 107569,
    "language": "TypeScript"
   },
   {
    "full_name": "tt-a1i/archify",
-   "delta": 49570,
-   "stars": 110730,
+   "delta": 50029,
+   "stars": 111189,
    "language": "JavaScript"
   },
   {
    "full_name": "cathrynlavery/diagram-design",
-   "delta": 42888,
-   "stars": 82256,
+   "delta": 43033,
+   "stars": 82401,
    "language": "HTML"
   },
   {
    "full_name": "bilawalsidhu/gods-eye-view",
-   "delta": 37049,
-   "stars": 69393,
+   "delta": 37106,
+   "stars": 69450,
    "language": "JavaScript"
   },
   {
    "full_name": "alibaba/open-code-review",
-   "delta": 35645,
-   "stars": 59449,
+   "delta": 35691,
+   "stars": 59495,
    "language": "Go"
   }
  ],
  "cumulative_comparable": 202,
  "daily_top": [
   {
+   "full_name": "walidboulanouar/freefall",
+   "language": "Python",
+   "delta": 8589,
+   "stars": 11687
+  },
+  {
+   "full_name": "BitterSecurity/Decepticon",
+   "language": "Python",
+   "delta": 1886,
+   "stars": 16930
+  },
+  {
    "full_name": "heygen-com/hyperframes",
    "language": "TypeScript",
-   "delta": 3667,
-   "stars": 106049
+   "delta": 1520,
+   "stars": 107569
   },
   {
    "full_name": "twobirdsfly/Hentai-Park",
    "language": "TypeScript",
-   "delta": 3491,
-   "stars": 16913
+   "delta": 1146,
+   "stars": 18059
   },
   {
-   "full_name": "LewisOrton/tailremote",
-   "language": "C",
-   "delta": 3431,
-   "stars": 6412
-  },
-  {
-   "full_name": "wrong-nebula/sculta",
-   "language": "Rust",
-   "delta": 2947,
-   "stars": 27670
-  },
-  {
-   "full_name": "skuza-oss/vodka",
-   "language": "HLSL",
-   "delta": 2087,
-   "stars": 10896
-  },
-  {
-   "full_name": "tiann/iDroid",
-   "language": "C++",
-   "delta": 1561,
-   "stars": 13705
-  },
-  {
-   "full_name": "mksglu/context-mode",
+   "full_name": "saadkamal/opensky",
    "language": "JavaScript",
-   "delta": 1207,
-   "stars": 40890
+   "delta": 972,
+   "stars": 1455
   },
   {
    "full_name": "mattpocock/skills",
    "language": "Shell",
-   "delta": 1200,
-   "stars": 347876
+   "delta": 936,
+   "stars": 348812
   },
   {
-   "full_name": "DietrichGebert/ponytail",
-   "language": "JavaScript",
-   "delta": 1006,
-   "stars": 213638
+   "full_name": "skuza-oss/vodka",
+   "language": "HLSL",
+   "delta": 890,
+   "stars": 11786
   },
   {
-   "full_name": "openai/math",
-   "language": "Lean",
-   "delta": 981,
-   "stars": 21104
+   "full_name": "horizon-rust/horizon",
+   "language": "Rust",
+   "delta": 748,
+   "stars": 14355
+  },
+  {
+   "full_name": "lostfnm/hotd0g",
+   "language": "Objective-C",
+   "delta": 732,
+   "stars": 1481
+  },
+  {
+   "full_name": "doorlessai/explainer-video",
+   "language": "HTML",
+   "delta": 692,
+   "stars": 2167
   }
  ],
  "narration": {
   "_warm": true,
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "window": [
    "2026-09-14",
-   "2026-12-15"
+   "2026-12-16"
   ],
   "takeaways": {
    "today": {
     "key": "today",
-    "text": "今天全网新增 +47,881 颗星，高于 91 天均值（+42,727）；在已记录的 91 天里排第 21。最热闹的一天是 2026-10-13（+120,528）。",
+    "text": "今天全网新增 +34,095 颗星，低于 92 天均值（+42,631）；在已记录的 92 天里排第 60。最热闹的一天是 2026-10-13（+120,528）。",
     "facts": {
-     "total_gain": 47881,
-     "avg_gain": 42727,
-     "days": 91,
-     "rank_by_gain": 21,
-     "wow_pct": 12,
-     "gainers": 336,
+     "total_gain": 34095,
+     "avg_gain": 42631,
+     "days": 92,
+     "rank_by_gain": 60,
+     "wow_pct": -29,
+     "gainers": 325,
      "peak_date": "2026-10-13",
      "peak_gain": 120528
     }
    },
    "daily_top": {
     "key": "daily_top",
-    "text": "今天涨得最快的是 heygen-com/hyperframes，+3,667；其次是 twobirdsfly/Hentai-Park，+3,491。头名只占当日增量的 8%，涨得相当分散。",
+    "text": "今天涨得最快的是 walidboulanouar/freefall，+8,589；其次是 BitterSecurity/Decepticon，+1,886。光是第一名就占了当日全部增量的 25%。",
     "facts": {
-     "leader": "heygen-com/hyperframes",
-     "leader_delta": 3667,
-     "runner_up": "twobirdsfly/Hentai-Park",
-     "runner_up_delta": 3491,
-     "leader_share_pct": 8,
-     "total_gain": 47881
+     "leader": "walidboulanouar/freefall",
+     "leader_delta": 8589,
+     "runner_up": "BitterSecurity/Decepticon",
+     "runner_up_delta": 1886,
+     "leader_share_pct": 25,
+     "total_gain": 34095
     }
    },
    "cumulative_top": {
     "key": "cumulative_top",
-    "text": "2026-09-14 到 2026-12-15 这段时间，debpalash/VoiceStudio 累计涨了 +100,889，是榜首；mattpocock/skills 以 +86,405 紧随其后。这个榜只算两端都有快照的 202 个仓库，窗口对所有人一致。",
+    "text": "2026-09-14 到 2026-12-16 这段时间，debpalash/VoiceStudio 累计涨了 +101,231，是榜首；mattpocock/skills 以 +87,341 紧随其后。这个榜只算两端都有快照的 202 个仓库，窗口对所有人一致。",
     "facts": {
      "leader": "debpalash/VoiceStudio",
-     "leader_delta": 100889,
+     "leader_delta": 101231,
      "runner_up": "mattpocock/skills",
-     "runner_up_delta": 86405,
+     "runner_up_delta": 87341,
      "comparable": 202,
      "start": "2026-09-14",
-     "end": "2026-12-15"
+     "end": "2026-12-16"
     }
    },
    "breadth": {
     "key": "breadth",
-    "text": "今天有 336 个项目在涨，占追踪池的 42%。",
+    "text": "今天有 325 个项目在涨，占追踪池的 41%。",
     "facts": {
-     "gainers": 336,
-     "tracked": 800,
-     "gainers_pct": 42
+     "gainers": 325,
+     "tracked": 798,
+     "gainers_pct": 41
     }
    },
    "languages": {
     "key": "languages",
-    "text": "追踪的 800 个项目里，HTML 最多，317 个，占 40%；其次是 Python（145）。",
+    "text": "追踪的 798 个项目里，HTML 最多，327 个，占 41%；其次是 Python（148）。",
     "facts": {
      "top": "HTML",
-     "top_n": 317,
-     "top_pct": 40,
-     "distinct": 31,
-     "total_repos": 800
+     "top_n": 327,
+     "top_pct": 41,
+     "distinct": 30,
+     "total_repos": 798
     }
    }
   },

@@ -87,7 +87,7 @@ h3 { font-size: 14px; font-weight: 650; margin: 0 0 4px; }
 /* ── 指标条：连通的一条，主角卡用琥珀金竖条标出 ───────── */
 .kpis {
   display: grid; gap: 1px; margin: 22px 0 8px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--border); border: 1px solid var(--border);
   border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow);
 }
@@ -186,6 +186,24 @@ h3 { font-size: 14px; font-weight: 650; margin: 0 0 4px; }
   .lb-track { grid-column: 2 / 4; grid-row: 2; height: 6px; }
   .lb-desc { grid-column: 2 / 4; grid-row: 3; }
 }
+
+/* ── 信息流条目（无排名，用于今日新面孔） ─────────────── */
+.feed { display: grid; gap: 2px; margin-top: 4px; }
+.feed-item { padding: 10px 8px; border-radius: 8px; }
+.feed-item:hover { background: var(--surface-2); }
+.feed-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.feed-head a.repo { font-family: var(--mono); font-size: 13px; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+.feed-head a.repo:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.feed-head .sub { display: flex; gap: 10px; font-size: 11px; color: var(--text-3); font-family: var(--sans); }
+.feed-head .sub .lang { display: inline-flex; align-items: center; gap: 5px; }
+.feed-head .sub .lang::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); }
+.feed-desc { margin: 4px 0 0; font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: var(--text-2); overflow-wrap: anywhere; }
+
+/* 榜单面板里的一句补充线索（例如「连续上涨最久」） */
+.insight { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.7; color: var(--text-2); }
+.insight a { color: var(--accent); text-decoration: none; }
+.insight a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.insight b { font-family: var(--mono); color: var(--text); }
 
 /* ── 表格 ─────────────────────────────────────────── */
 /* 宽表格必须有自己的横向滚动容器。少了它，表格会把**整页**撑宽 ——
@@ -364,7 +382,7 @@ footer a { color: var(--text-2); }
   .note { max-width: none; }
 }
 @media (min-width: 641px) and (max-width: 1000px) {
-  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ── 打印 ─────────────────────────────────────────── */

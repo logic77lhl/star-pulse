@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T09:24:31+08:00",
+ "generated_at": "2026-12-17T14:27:34+08:00",
  "tz_offset_hours": 8,
  "snapshot_dates": [
   "2026-09-14",
@@ -1137,61 +1137,81 @@
  ],
  "cumulative_top": [
   {
+   "repo_id": 1206390571,
    "full_name": "debpalash/VoiceStudio",
+   "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
    "delta": 101630,
    "stars": 129058,
    "language": "Python"
   },
   {
+   "repo_id": 1148788086,
    "full_name": "mattpocock/skills",
+   "description": "Skills for Real Engineers. Straight from my .agents directory.",
    "delta": 88157,
    "stars": 349628,
    "language": "Shell"
   },
   {
+   "repo_id": 1359648985,
    "full_name": "eternity4719/HowToLiveBetter",
+   "description": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
    "delta": 79191,
    "stars": 79406,
    "language": "HTML"
   },
   {
+   "repo_id": 1266797999,
    "full_name": "DietrichGebert/ponytail",
+   "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
    "delta": 77175,
    "stars": 214742,
    "language": "JavaScript"
   },
   {
+   "repo_id": 1136590548,
    "full_name": "affaan-m/ECC",
+   "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
    "delta": 66079,
    "stars": 323960,
    "language": "JavaScript"
   },
   {
+   "repo_id": 1177402105,
    "full_name": "heygen-com/hyperframes",
+   "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
    "delta": 58889,
    "stars": 108605,
    "language": "TypeScript"
   },
   {
+   "repo_id": 1211139949,
    "full_name": "tt-a1i/archify",
+   "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso",
    "delta": 50324,
    "stars": 111484,
    "language": "JavaScript"
   },
   {
+   "repo_id": 1212769188,
    "full_name": "cathrynlavery/diagram-design",
+   "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
    "delta": 43162,
    "stars": 82530,
    "language": "HTML"
   },
   {
+   "repo_id": 1277471539,
    "full_name": "bilawalsidhu/gods-eye-view",
+   "description": "God's Eye View: a spy satellite simulator in your browser, except the data is real. Live open source spatial intelligence on a photorealistic 3D globe. Official site: godseyeview.ai",
    "delta": 37160,
    "stars": 69504,
    "language": "JavaScript"
   },
   {
+   "repo_id": 1241960226,
    "full_name": "alibaba/open-code-review",
+   "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,",
    "delta": 35723,
    "stars": 59527,
    "language": "Go"
@@ -1200,62 +1220,82 @@
  "cumulative_comparable": 202,
  "daily_top": [
   {
+   "repo_id": 1497050842,
    "full_name": "walidboulanouar/freefall",
    "language": "Python",
+   "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
    "delta": 6931,
    "stars": 18618
   },
   {
+   "repo_id": 1496974666,
    "full_name": "saadkamal/opensky",
    "language": "JavaScript",
+   "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
    "delta": 1508,
    "stars": 2963
   },
   {
+   "repo_id": 997390194,
    "full_name": "BitterSecurity/Decepticon",
    "language": "Python",
+   "description": "Autonomous Hacking Agent for Red Team",
    "delta": 1038,
    "stars": 17968
   },
   {
+   "repo_id": 1177402105,
    "full_name": "heygen-com/hyperframes",
    "language": "TypeScript",
+   "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
    "delta": 1036,
    "stars": 108605
   },
   {
+   "repo_id": 1148788086,
    "full_name": "mattpocock/skills",
    "language": "Shell",
+   "description": "Skills for Real Engineers. Straight from my .agents directory.",
    "delta": 816,
    "stars": 349628
   },
   {
+   "repo_id": 1172963839,
    "full_name": "openai/plugins",
    "language": "JavaScript",
+   "description": "OpenAI Plugins",
    "delta": 697,
    "stars": 10112
   },
   {
+   "repo_id": 1486230957,
    "full_name": "skuza-oss/vodka",
    "language": "HLSL",
+   "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
    "delta": 695,
    "stars": 12481
   },
   {
+   "repo_id": 1485695793,
    "full_name": "doorlessai/explainer-video",
    "language": "HTML",
+   "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, An",
    "delta": 539,
    "stars": 2706
   },
   {
+   "repo_id": 1493178280,
    "full_name": "lostfnm/hotd0g",
    "language": "Objective-C",
+   "description": "",
    "delta": 535,
    "stars": 2016
   },
   {
+   "repo_id": 1494133523,
    "full_name": "11charts/11charts-app",
    "language": null,
+   "description": "Free order flow terminal for crypto. Footprints, delta clusters, CVD, TPO, DOM, tick replay. Windows and macOS.",
    "delta": 501,
    "stars": 834
   }

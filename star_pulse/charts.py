@@ -92,12 +92,16 @@ def sparkline(values: list[float], *, width: int = 120, height: int = 30) -> str
     )
 
 
-def css_bars(labels: list[str], values: list[float], *, unit: str = "stars") -> str:
+def css_bars(labels: list[str], values: list[float], *, unit: str = "stars",
+             max_labels: int = 12) -> str:
     """CSS flex 柱状图。完全响应式，标签是真实文本，窄屏不会被缩放。
 
     数值走原生 `title` 属性，不用绝对定位的自绘 tooltip：后者是 `nowrap` 的绝对
     定位盒子，首尾两根柱子的提示框会横向溢出、把整页撑宽（实测 +49px）。精确数值
     下方表格里本来就有，为悬浮效果承担布局风险不值得。
+
+    日期标签超过 max_labels 个时按等间距只显示其中一部分（首尾必显），
+    其余标签留空占位 —— 柱子宽度不变，标签不会挤成一团。
     """
     if not values:
         return '<p class="muted">还没有可比的两天数据。</p>'
@@ -109,7 +113,15 @@ def css_bars(labels: list[str], values: list[float], *, unit: str = "stars") -> 
             f'<div class="col" title="{label}　+{value:,.0f} {unit}">'
             f'<i style="height:{pct:.2f}%"></i></div>'
         )
-    xlabels = "".join(f"<span>{label[5:]}</span>" for label in labels)  # 只留 MM-DD
+    n = len(labels)
+    step = max(1, math.ceil(n / max(1, max_labels)))
+    shown = set(range(0, n, step))
+    if n:
+        shown.add(n - 1)  # 最新一天必须显示
+    xlabels = "".join(
+        f"<span>{label[5:] if i in shown else ''}</span>"  # 只留 MM-DD
+        for i, label in enumerate(labels)
+    )
     return (
         '<div class="bars">' + "".join(cols) + "</div>"
         '<div class="bars-x">' + xlabels + "</div>"
@@ -313,6 +325,48 @@ def leaderboard(
             f"</div>"
         )
     return '<div class="leaderboard">' + "".join(out) + "</div>"
+
+
+def feed(
+    rows: list[dict], *, limit: int = 5, zh: dict[str, dict] | None = None,
+    meta_key: str = "language", stars_key: str = "stars", desc_key: str = "description",
+) -> str:
+    """无排名的「信息流」条目：仓库名 + 语言/星数 + 一句话简介。
+
+    用于「今日新面孔」这类不需要比大小的名单 —— 若也画横条，会把星数
+    高低误当成当日涨幅。每条仍然是一行标题 + 一句简介，窄屏自动换行。
+    """
+    if not rows:
+        return '<p class="muted">今天没有第一次进入追踪池的仓库。</p>'
+    out = []
+    for r in rows[:limit]:
+        name = str(r.get("full_name") or r.get("name") or "—")
+        lang = str(r.get(meta_key) or "")
+        stars = r.get(stars_key)
+        meta = []
+        if lang:
+            meta.append(f'<span class="lang">{html_mod.escape(lang)}</span>')
+        if isinstance(stars, (int, float)):
+            meta.append(f"<span>★ {int(stars):,}</span>")
+        meta_html = f'<span class="sub">{"".join(meta)}</span>' if meta else ""
+        desc_text, desc_lang = _desc_for(r, zh, desc_key)
+        if desc_text:
+            full_desc = " ".join(desc_text.split())
+            desc_html = (
+                f'<p class="feed-desc" lang="{desc_lang}" title="{html_mod.escape(full_desc)}">'
+                f'{html_mod.escape(_short_desc(full_desc, 150))}</p>'
+            )
+        else:
+            desc_html = '<p class="feed-desc muted">（仓库未填写简介）</p>'
+        out.append(
+            f'<div class="feed-item">'
+            f'<div class="feed-head">'
+            f'<a class="repo" href="https://github.com/{html_mod.escape(name)}" '
+            f'target="_blank" rel="noopener">{html_mod.escape(name)}'
+            f'<span class="ext" aria-hidden="true">↗</span></a>{meta_html}</div>'
+            f"{desc_html}</div>"
+        )
+    return '<div class="feed">' + "".join(out) + "</div>"
 
 
 def legend(names: list[str]) -> str:

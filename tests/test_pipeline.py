@@ -214,9 +214,17 @@ def test_site_build(tmp: Path) -> None:
     docs = Path(stats["docs"])
     index = (docs / "index.html").read_text(encoding="utf-8")
     projects = (docs / "projects.html").read_text(encoding="utf-8")
+    history = (docs / "history.html").read_text(encoding="utf-8")
 
-    for section in ("当日涨幅榜", "累计增长榜", "每日新增走势", "语言构成", "每天的情况", "历史周报"):
+    # 首页是一条「今天 → 长期 → 归档」的信息流，不再堆砌全量表格
+    for section in ("今日领涨", "今日新面孔", "长期赢家", "热度走势", "周报与归档"):
         assert section in index, f"看板缺少板块：{section}"
+
+    # 逐日明细、全部周报、口径说明移到独立的归档页
+    assert stats["history"].endswith("history.html"), "返回值应包含归档页"
+    for section in ("每天的情况", "历史周报", "这份数据怎么来的"):
+        assert section in history, f"归档页缺少板块：{section}"
+    assert "每天的情况" not in index, "逐日明细不该堆在首页信息流里"
 
     # 「领涨仓库走势」那张 8 条相对增量折线已删除：信息量低、需要对照图例和
     # 一段纵轴注释才能读懂，而「累计增长榜」用横向条回答的是同一个问题。
@@ -231,8 +239,8 @@ def test_site_build(tmp: Path) -> None:
     assert "narration" in (docs / "data.json").read_text(encoding="utf-8"), \
         "data.json 必须带上结论层，供周报口播 / 图文复用"
 
-    # 首屏必须直接给到价值：指标条与两个榜单都在，不能全藏在折叠块后面
-    for kpi_label in ("今日新增星数", "追踪项目", "累计追踪"):
+    # 首屏必须直接给到价值：指标条与榜单都在，不能全藏在折叠块后面
+    for kpi_label in ("今日新增星数", "上涨项目", "今日最热方向", "追踪项目"):
         assert kpi_label in index, f"缺少指标卡：{kpi_label}"
     assert 'class="kpis"' in index, "缺少指标条"
     assert "<details" not in index, "看板不该再靠折叠块藏内容（首屏必须直接可见）"
@@ -244,7 +252,7 @@ def test_site_build(tmp: Path) -> None:
 
     # 硬性不变量：整站不得引用任何外部资源（含 CDN）。
     # 这正是本项目「零第三方依赖」的立身之本，此前 Chart.js 走 cdnjs 是唯一破例。
-    for name, html in (("index.html", index), ("projects.html", projects)):
+    for name, html in (("index.html", index), ("projects.html", projects), ("history.html", history)):
         externals = re.findall(r'(?:src|href)="(https?://[^"]+)"', html)
         bad = [u for u in externals if not u.startswith("https://github.com/")]
         assert not bad, f"{name} 引用了外部资源：{bad[:3]}"

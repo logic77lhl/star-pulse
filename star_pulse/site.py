@@ -29,7 +29,7 @@ import sqlite3
 from collections import Counter
 from pathlib import Path
 
-from . import analyze, cards, charts, i18n, narrate, theme
+from . import analyze, cards, charts, i18n, lab, narrate, theme
 from .config import Settings
 from .theme import esc, fmt_int, delta_html, delta_bar, kpi, repo_link, table, takeaway
 
@@ -77,10 +77,12 @@ def _panel(title: str, body: str, *, note: str = "", more: str = "",
     return f'<section class="panel">{head}{concl_html}{note_html}{body}</section>'
 
 
-def _report_cards(reports_out: Path) -> str:
+def _report_cards(reports_out: Path, limit: int | None = None) -> str:
     """历史周报列表。旧版直接列出原始文件名（2026-W40_2026-09-28_2026-10-04），
-    这里解析成「第 N 周 + 起止日期」。"""
+    这里解析成「第 N 周 + 起止日期」。limit 用于首页只展示最近几期。"""
     files = sorted(reports_out.glob("*.html"), reverse=True)
+    if limit is not None:
+        files = files[:limit]
     if not files:
         return '<p class="muted">还没有生成过周报。每周一由定时任务自动生成。</p>'
     items = []
@@ -144,8 +146,8 @@ def _daily_table(summary: list[dict]) -> str:
             (fmt_int(item["new_repos"]), "num"),
         ])
     return table(
-        ["日期", ("入库仓库", "num"), ("新增星数合计", "num"),
-         ("上涨仓库", "num"), "当日涨幅冠军", ("新进候选", "num")],
+        ["日期", ("当日入库", "num"), ("全网新增星数", "num"),
+         ("上涨项目", "num"), "当日涨幅冠军", ("首次入池", "num")],
         rows, cls="data compact",
     )
 
@@ -390,7 +392,15 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
         {"day": latest or ""},
     ).fetchall()
 
-    # ── 指标条 ──
+    # 只读统计（连续上涨、今日新面孔、热门方向）：首页与 lab.html 共用同一套计算。
+    # 失败不能拖垮主看板 —— 首页只是降级少几块内容，快照与看板照常发布。
+    try:
+        lab_data = lab.compute_lab(conn, dates, summary) if len(dates) >= 2 else {"empty": True}
+    except Exception:  # noqa: BLE001
+        log.exception("实验室数据计算失败，首页降级（不影响主看板）")
+        lab_data = {"empty": True}
+
+    # ── 指标条：只留四个回答「今天怎么样」的数字 ──
     core = [s for s in summary if not s["is_first"]]
     today = core[-1] if core else None
     yesterday = core[-2] if len(core) >= 2 else None
@@ -404,13 +414,20 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
     share = f"占追踪项目 {gainers / len(projects) * 100:.0f}%" if projects else ""
     spark = charts.sparkline([s["total_gain"] for s in core]) if len(core) >= 2 else ""
 
+    top_cats = lab_data.get("categories") or []
+    top_cat = top_cats[0] if top_cats else None
+    cat_kpi = (
+        kpi("今日最热方向", esc(str(top_cat["name"])),
+            detail=f'+{top_cat["gain"]:,} 星 · {top_cat["gainers"]} 个上涨')
+        if top_cat
+        else kpi("今日最热方向", "—", detail="今天没有上涨方向")
+    )
     kpis = (
         kpi("今日新增星数", f"+{today_gain:,}", detail=wow, spark=spark, primary=True)
         + kpi("上涨项目", fmt_int(gainers), "个", detail=share)
-        + kpi("追踪项目", fmt_int(len(projects)), "个", detail=f"数据日期 {latest or '—'}")
-        + kpi("累计追踪", fmt_int(tracked), "个", detail=f"覆盖 {len(dates)} 天")
-        + kpi("覆盖语言", fmt_int(len(langs)), "种",
-              detail=f"最多 {langs[0]['lang']}（{langs[0]['n']:,}）" if langs else "")
+        + cat_kpi
+        + kpi("追踪项目", fmt_int(len(projects)), "个",
+              detail=f"累计 {tracked:,} 个 · 覆盖 {len(dates)} 天")
     )
 
     banner = ""
@@ -421,20 +438,12 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
             "GitHub 没有星数增量的官方接口，只能靠每日快照累积 —— 这是设计使然，不是故障。</div>"
         )
 
-    # ── 今日亮点：当日涨幅榜 ──
+    # ── 今日领涨：相邻两个快照日相减 ──
     daily_top = (
         analyze.daily_gain(conn, latest, dates[-2], limit=10) if len(dates) >= 2 else []
     )
-    daily_peak = max((r["delta"] for r in daily_top), default=1)
-    daily_block = (
-        _gain_table(daily_top, daily_peak)
-        if daily_top
-        else '<p class="muted">只有一天数据，还无法计算单日涨幅。</p>'
-    )
 
-    # ── 累计增长榜：全历史窗口，只比「两端都有快照」的仓库 ──
-    # 不能用 weekly_gain —— 它的 max_span_days 跨度过滤恰好会剔除所有从第一天
-    # 追踪到现在的仓库（跨度 == 全窗口），把真正涨得最多的全部滤掉。
+    # ── 累计增长榜：全历史窗口，只比「两端都有快照」的仓库（首页展示前 5）──
     cumulative: list[dict] = []
     comparable = 0
     if len(dates) >= 2:
@@ -446,12 +455,6 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
              "stars": r["stars_after"], "language": r.get("language")}
             for r in ranked
         ]
-    cum_peak = max((r["delta"] for r in cumulative), default=1)
-    cumulative_block = (
-        _gain_table(cumulative, cum_peak)
-        if cumulative
-        else '<p class="muted">只有一天数据，还无法计算累计增长。</p>'
-    )
 
     # ── 结论层：一次算出全部「一句话答案」，同时作为未来周报口播的事实来源 ──
     narration = narrate.build_narration(
@@ -465,141 +468,215 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
             return ""
         return takeaway(esc(item["text"]), key=key, label=label)
 
-    # ── 视图：横向条榜（替代表格与那张 8 条折线） ──
+    # ── 视图 ──
     daily_block = (
         charts.leaderboard(daily_top, limit=10, zh=zh)
         if daily_top else '<p class="muted">只有一天数据，还无法计算单日涨幅。</p>'
     )
     cumulative_block = (
-        charts.leaderboard(cumulative, limit=10, zh=zh)
+        charts.leaderboard(cumulative, limit=5, zh=zh)
         if cumulative else '<p class="muted">只有一天数据，还无法计算累计增长。</p>'
     )
 
-    # 每日新增走势保留（它回答「今天热不热闹」），但顶部先给结论
-    bars = charts.css_bars([s["date"] for s in core], [s["total_gain"] for s in core])
-    gains = [s["total_gain"] for s in core]
-    peak_val = max(gains, default=0)
+    new_faces = lab_data.get("new_faces") or []
+    new_total = int(lab_data.get("new_total") or 0)
+    new_block = charts.feed(new_faces, limit=5, zh=zh)
+
+    streak_html = ""
+    streaks = lab_data.get("streak") or []
+    if streaks and int(streaks[0].get("streak") or 0) >= 2:
+        s = streaks[0]
+        streak_html = (
+            f'<p class="insight">连续上涨最久：{repo_link(str(s["full_name"]))} 连续 '
+            f'<b>{int(s["streak"])}</b> 天，区间 <span class="up">+{int(s["delta"]):,}</span> 星。'
+            f' <a href="lab.html#streak">查看连续上涨榜 →</a></p>'
+        )
+
+    # 热度走势：只看最近 30 天，日期标签才读得清；完整逐日明细在 history.html。
+    recent = core[-30:]
+    bars = charts.css_bars([s["date"] for s in recent], [s["total_gain"] for s in recent])
+    gains = [s["total_gain"] for s in recent]
+    peak_item = max(recent, key=lambda s: s["total_gain"]) if recent else None
+    peak_val = peak_item["total_gain"] if peak_item else 0
     avg_val = round(sum(gains) / len(gains)) if gains else 0
     bars_legend = (
         '<div class="chart-legend">'
-        f"<span>峰值 <b>+{peak_val:,}</b></span>"
-        f"<span>均值 <b>+{avg_val:,}</b></span>"
+        f"<span>区间峰值 <b>+{peak_val:,}</b></span>"
+        f"<span>日均 <b>+{avg_val:,}</b></span>"
         f"<span>最新 <b>+{today_gain:,}</b></span></div>"
     )
+    trend_text = (
+        f"最近 {len(recent)} 天日均新增 +{avg_val:,} 星，最高的是 {peak_item['date']}（+{peak_val:,}），"
+        f"今天是 +{today_gain:,}。"
+        if recent else "还没有足够的数据画走势。"
+    )
+    trend_concl = takeaway(esc(trend_text), key="trend", label="走势")
 
-    # ── 页脚 / 周报 ──
-    reports_block = _report_cards(reports_out)
+    # ── 归档周报：先把 reports/ 的 HTML 复制到 docs/reports/，首页与归档页共用 ──
+    copied = 0
+    if settings.reports_dir.is_dir():
+        for src in settings.reports_dir.glob("*.html"):
+            shutil.copy2(src, reports_out / src.name)
+            copied += 1
+    report_count = len(list(reports_out.glob("*.html")))
+    reports_block = _report_cards(reports_out, limit=4)
 
+    method_html = (
+        '<div class="method">'
+        '<div class="m"><div class="t"><i>1</i> 四路候选池</div>'
+        "<p>种子清单、Trending 解析、池内续期、Search 补位，凑出当天要看的名单。</p></div>"
+        '<div class="m"><div class="t"><i>2</i> 每天拍一张</div>'
+        "<p>04:00 UTC 调 GitHub API 拿当前 star，和库里上一条快照相减，写入数据文件。</p></div>"
+        '<div class="m"><div class="t"><i>3</i> 看两张照片的差</div>'
+        "<p>看板读的是两张快照相减，不是任何人的「增量」字段。整条链路只用 Python 标准库。</p></div>"
+        "</div>"
+    )
+
+    # ── 首页：一条从「今天」读到「长期」的信息流 ──
     sitenav = theme.sitenav("index") + (
         '<nav class="anchors">'
-        '<a href="#daily">当日涨幅</a><a href="#cumulative">累计增长</a>'
-        '<a href="#trend">走势</a><a href="#method">口径</a>'
+        '<a href="#daily">今日领涨</a><a href="#new">今日新面孔</a>'
+        '<a href="#cumulative">长期赢家</a><a href="#trend">热度走势</a>'
         '<a href="#reports">周报</a>'
         "</nav>"
     )
-
-    aside = (
-        "<p>增量是个容易骗人的东西：口径不透明，也说不清两个数字之间隔了多久。</p>"
-        "<p>这里换了一条更笨的路 —— 只认自己拍下来的快照。宁可自己拍两张照片，"
-        "也不相信别人算好的差值。</p>"
-        '<p class="q">凡是「增量」，先问基数是什么。</p>'
-    )
-
     body = (
         sitenav
         + _topbar(
-            '每天给 800 个项目<br><span class="brand">拍一张星数快照。</span>',
-            "不用任何人的「增量」字段。每天 04:00 自己拍一次，用两个真实存在的日期相减 —— "
-            "涨了多少，只取决于两张照片。",
+            '今天，GitHub 上<br><span class="brand">什么在涨。</span>',
+            f"每天 04:00 给 {len(projects):,} 个项目拍一张星数快照，只认两张照片的差。"
+            f"以下是 {esc(str(latest or '—'))} 的今日看点 —— 每个仓库都附一句简介，"
+            "不用点进去也知道它是干啥的。",
             [f'<span class="pill">◷ 数据截至 <b>{esc(str(latest or "—"))}</b></span>',
              f'<span class="pill">◈ 已积累 <b>{len(dates)}</b> 天</span>',
              f'<span class="pill">◉ 追踪 <b>{len(projects):,}</b> 个</span>',
-             f'<span class="pill">◍ 覆盖 <b>{len(langs)}</b> 种语言</span>',
              f'<span class="pill">↻ UTC+{settings.tz_offset_hours} · 04:00</span>'],
-            eyebrow=f"STAR-PULSE · {first or '—'} — {latest or '—'} · {len(dates)} DAYS",
-            aside=aside,
+            eyebrow=f"STAR-PULSE · {esc(str(latest or '—'))} · 第 {len(dates)} 天",
         )
         # 首屏第一句就是今天的总判断，不是一堆等权卡片
         + _concl("today", "今天怎么样")
         + f'<div class="kpis">{kpis}</div>'
         + banner
-        # 01 · 两个榜并排，各自先给一句答案
-        + _section_cap("01", "今天谁在涨", f"窗口 {dates[-2]} → {latest}" if len(dates) >= 2 else "")
-        + '<div class="grid-2 even" id="daily">'
+        # 01 今日领涨
+        + '<div id="daily">'
+        + _section_cap("01", "今日领涨", f"窗口 {dates[-2]} → {latest}" if len(dates) >= 2 else "")
+        + "</div>"
         + _panel(
-            "当日涨幅榜",
+            "当日领涨榜 · Top 10",
             daily_block,
             conclusion=_concl("daily_top"),
-            note=f"窗口 {dates[-2]} → {latest}。只比较相邻两个快照日，两个日期都真实存在，口径最干净。"
-            "<br>每行下方是该仓库的一句话简介：有译文时优先显示中文机翻，缺译文时显示英文原文。"
-            if len(dates) >= 2 else "",
+            note=(
+                f"窗口 {dates[-2]} → {latest}，只比较相邻两个快照日，两个日期都真实存在。"
+                "每行下方是仓库的一句话简介：有译文时优先中文机翻，缺译文时显示英文原文。"
+            ) if len(dates) >= 2 else "",
             more=f'<a class="more" href="projects.html">查看全部 {len(projects):,} 个项目 →</a>',
         )
+        # 02 今日新面孔
+        + '<div id="new">'
+        + _section_cap("02", "今日新面孔", f"今天首次入池 {new_total} 个")
+        + "</div>"
         + _panel(
-            "累计增长榜",
-            cumulative_block,
+            "今天第一次进入追踪池的仓库",
+            new_block,
+            note="这些仓库在之前任何一天的快照里都没出现过；按当前星数排序。首次入池可能来自 Trending、Search 或种子清单。",
+            more='<a class="more" href="lab.html#newfaces">全部新面孔 →</a>',
+        )
+        # 03 长期赢家
+        + '<div id="cumulative">'
+        + _section_cap("03", "长期赢家", f"{first or '—'} → {latest or '—'}")
+        + "</div>"
+        + _panel(
+            "累计增长榜 · Top 5",
+            cumulative_block + streak_html,
             conclusion=_concl("cumulative_top"),
             note=(
-                f"窗口 {first} → {latest}。只统计<b>两端都有快照</b>的 {comparable:,} 个仓库 ——"
-                f"窗口对所有人一致才可比；中途进池的仓库不参与，避免把 3 天的增量和 26 天的增量放在一起排名。"
-                f"<br>每行下方是仓库简介：有译文时优先显示中文机翻，缺译文时显示英文原文。"
+                f"只统计<b>两端都有快照</b>的 {comparable:,} 个仓库 —— 窗口对所有人一致才可比；"
+                "中途进池的仓库不参与，避免把 3 天的增量和 94 天的增量放在一起排名。"
             ) if len(dates) >= 2 else "",
+            more='<a class="more" href="lab.html">更多榜单见数据实验室 →</a>',
         )
+        # 04 热度走势
+        + '<div id="trend">'
+        + _section_cap("04", "热度走势", f"最近 {len(recent)} 天" if recent else "")
         + "</div>"
-        # 02 · 走势 + 语言构成，各自一句答案
-        + _section_cap("02", "走势与构成", f"{len(dates)} 天 · 服务端渲染")
-        + '<div class="grid-2" id="trend">'
         + _panel(
-            "每日新增走势",
+            "近 30 天每日新增星数",
             bars + bars_legend,
-            conclusion=_concl("breadth"),
-            note="当天全部追踪仓库的新增星数合计。首日没有基线，不参与。",
+            conclusion=trend_concl,
+            note="当天全部追踪仓库的星数净增之和；首日没有基线，不参与。完整逐日明细见归档页。",
+            more='<a class="more" href="history.html">逐日明细与口径 →</a>',
         )
+        # 05 周报与归档
+        + '<div id="reports">'
+        + _section_cap("05", "周报与归档", f"最近 4 期 / 共 {report_count} 期")
+        + "</div>"
+        + _panel(
+            "历史周报",
+            reports_block if report_count else '<p class="muted">还没有生成过周报。每周一由定时任务自动生成。</p>',
+            note=(
+                f"每周一期，汇总当周涨幅榜、分类透视与防刷星标记。全部周报与 {len(dates)} 天逐日明细"
+                '都在 <a href="history.html">归档页</a>。'
+            ),
+            more='<a class="more" href="history.html">打开归档页 →</a>',
+        )
+        + '<footer><a href="projects.html">项目名单</a> · <a href="codex.html">卡库图鉴</a> · '
+          '<a href="lab.html">数据实验室</a> · <a href="history.html">逐日明细与口径</a> · 由 '
+          '<a href="https://github.com/logic77lhl/star-pulse">star-pulse</a> 自动生成。'
+          '所有数值来自每日快照相减，未经任何模型改写。本页图表为服务端渲染的 SVG / CSS，不含任何外部脚本。</footer>'
+    )
+
+    # ── 归档页：全量明细、全部周报与口径说明 ──
+    history_body = (
+        theme.sitenav("")
+        + _topbar(
+            "逐日明细与口径",
+            "首页只保留今天的看点；这里是完整档案 —— 每天的情况、全部周报，以及这份数据怎么来的。",
+            [f'<span class="pill">◷ 数据截至 <b>{esc(str(latest or "—"))}</b></span>',
+             f'<span class="pill">◈ 已积累 <b>{len(dates)}</b> 天</span>',
+             f'<span class="pill">◉ 累计追踪 <b>{tracked:,}</b> 个</span>'],
+            eyebrow=f"STAR-PULSE ARCHIVE · {first or '—'} — {latest or '—'} · {len(dates)} DAYS",
+        )
+        + '<div id="history">' + _section_cap("01", "每天的情况", f"{len(summary)} 天") + "</div>"
+        + _panel(
+            "每天的情况",
+            _daily_table(summary),
+            note=(
+                "「当日入库」是当天拍照的仓库数；「全网新增星数」是当天全部追踪仓库的星数净增之和；"
+                "「上涨项目」是星数比前一天多的仓库数；「首次入池」是当天第一次出现在追踪池里的仓库数。"
+                "首日没有对比基线，用「—」表示。"
+            ),
+        )
+        + '<div id="reports">' + _section_cap("02", "历史周报", f"共 {report_count} 期") + "</div>"
+        + _panel(
+            "历史周报",
+            _report_cards(reports_out) if report_count else '<p class="muted">还没有生成过周报。每周一由定时任务自动生成。</p>',
+            note="每周一期，汇总当周涨幅榜、分类透视与防刷星标记。",
+        )
+        + '<div id="method">' + _section_cap("03", "这份数据怎么来的") + "</div>"
+        + _panel("四路候选池 → 每天一张 → 两张照片相减", method_html)
+        + _section_cap("04", "语言构成")
         + _panel(
             "语言构成 · Top 8",
             _lang_bars(langs),
             conclusion=_concl("languages"),
             note=f"按当日快照中有语言的仓库计数，共 {len(langs)} 种。",
         )
-        + "</div>"
-        # 03 · 口径说明（用真实机制撑住，不写功能清单）
-        + '<div id="method">' + _section_cap("03", "这份数据怎么来的") + "</div>"
-        + _panel(
-            "四路候选池 → 每天一张 → 两张照片相减",
-            '<div class="method">'
-            '<div class="m"><div class="t"><i>1</i> 四路候选池</div>'
-            "<p>种子清单、Trending 解析、池内续期、Search 补位，凑出当天要看的名单。</p></div>"
-            '<div class="m"><div class="t"><i>2</i> 每天拍一张</div>'
-            "<p>04:00 UTC 调 GitHub API 拿当前 star，和库里上一条快照相减，写入数据文件。</p></div>"
-            '<div class="m"><div class="t"><i>3</i> 看两张照片的差</div>'
-            "<p>看板读的是两张快照的差，不是任何人的「增量」字段。整条链路只用 Python 标准库。</p></div>"
-            "</div>",
-        )
-        # 04 · 逐日明细（不折叠：回归测试规定看板首屏必须直接可见）
-        + '<div id="history">' + _section_cap("04", "逐日明细与周报") + "</div>"
-        + _panel("每天的情况", _daily_table(summary),
-                 note="「新增星数合计」是当天全部追踪仓库的星数净增之和；首日没有对比基线。")
-        + '<div id="reports">' + _panel("历史周报", reports_block) + "</div>"
-        + '<footer><a href="codex.html">卡库图鉴</a> · <a href="lab.html">数据实验室</a> · 由 '
+        + '<footer><a href="index.html">返回看板</a> · <a href="projects.html">项目名单</a> · '
+          '<a href="codex.html">卡库图鉴</a> · <a href="lab.html">数据实验室</a> · 由 '
           '<a href="https://github.com/logic77lhl/star-pulse">star-pulse</a> 自动生成。'
-          '所有数值来自每日快照相减，未经任何模型改写。'
-          '本页图表为服务端渲染的 SVG / CSS，不含任何外部脚本。</footer>'
+          "所有数值来自每日快照相减，未经任何模型改写。</footer>"
     )
 
     (docs / "index.html").write_text(
         theme.page(f"star-pulse · GitHub 星耀榜（{latest or '—'}）", body), encoding="utf-8"
     )
+    (docs / "history.html").write_text(
+        theme.page(f"逐日明细与口径 · star-pulse（{latest or '—'}）", history_body), encoding="utf-8"
+    )
     (docs / "projects.html").write_text(
         _projects_page(str(latest or "—"), projects, zh, langs, cats, translated),
         encoding="utf-8",
     )
-
-    # 归档周报
-    copied = 0
-    if settings.reports_dir.is_dir():
-        for src in settings.reports_dir.glob("*.html"):
-            shutil.copy2(src, reports_out / src.name)
-            copied += 1
 
     # 只放汇总层数据：不内联逐条明细，那是 data/snapshots/*.json 的职责。
     (docs / "data.json").write_text(
@@ -637,9 +714,7 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
 
     # 数据实验室：同样是构建产物，只读同一份快照库；失败单独兜底。
     try:
-        from . import lab as lab_builder
-
-        lab_stats = lab_builder.build_lab(settings, conn, dates, summary)
+        lab_stats = lab.build_lab(settings, conn, dates, summary)
     except Exception:  # noqa: BLE001
         log.exception("数据实验室生成失败，跳过（不影响看板与快照）")
         lab_stats = {"error": "lab build failed"}
@@ -650,6 +725,7 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
         "tracked_repos": tracked,
         "reports_archived": copied,
         "index": str(docs / "index.html"),
+        "history": str(docs / "history.html"),
         "projects": str(docs / "projects.html"),
         "cards": card_stats,
         "lab": lab_stats,

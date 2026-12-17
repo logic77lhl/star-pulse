@@ -100,6 +100,11 @@
    "src": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biolog",
    "zh": "将任何AI特工变成AI科学家。全球25万多名科学家使用的排名第一的科学代理技能库。177项即用型验证技能加上100多个涵盖生物学的科学数据库"
   },
+  "1087192965": {
+   "by": "mymemory",
+   "src": "from vibe coding to agentic engineering - practice makes claude perfect",
+   "zh": "从氛围编码到代理工程——实践出真知"
+  },
   "1092047360": {
    "by": "mymemory",
    "src": "A visual, example-driven guide to Claude Code — from basic concepts to advanced agents, with copy-paste templates that bring immediate value.",
@@ -6780,10 +6785,20 @@
    "src": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
    "zh": "VODKA — 由 skuza 开发的高性能 Windows D3D12 Xbox 系列兼容层和桌面启动器。社区：https://fluxer.gg/KWtkS"
   },
+  "1489185904": {
+   "by": "mymemory",
+   "src": "Interactive design, motion, and UI copy calibration server for humans and AI coding agents",
+   "zh": "面向人类和人工智能编码代理的交互设计、动效和UI文案校准服务器"
+  },
   "1494133523": {
    "by": "mymemory",
    "src": "Free order flow terminal for crypto. Footprints, delta clusters, CVD, TPO, DOM, tick replay. Windows and macOS.",
    "zh": "免费的加密货币订单流终端。足迹、δ集群、CVD、TPO、DOM、TICK回放。Windows和macOS。"
+  },
+  "1496612577": {
+   "by": "mymemory",
+   "src": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 lo",
+   "zh": "🎬 Higgsfield 和 LibTV 的开源替代品——200 多个爆款短剧和动态漫画模板，支持一键式可再混编工作流。🤖 专为 20 多种编码代理（Claud"
   },
   "1496974666": {
    "by": "mymemory",
@@ -6794,6 +6809,26 @@
    "by": "mymemory",
    "src": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
    "zh": "OpenAI Skydive 的首选开源替代品。说出来，就能实现。适用于 macOS 的语音 + 屏幕代理，可与任何模型配合使用。"
+  },
+  "1497155878": {
+   "by": "mymemory",
+   "src": "Roll-JEPA achieves 96.7% success across 40 jointly trained LIBERO tasks with a 20M-parameter policy trained in just 2 hours on a single RTX 5090.",
+   "zh": "Roll-JEPA 在 40 项联合训练的 LIBERO 任务中实现了 96.7% 的成功率，并且仅用 2 小时就在单块 RTX 5090 上训练出了一个 20"
+  },
+  "1497571407": {
+   "by": "mymemory",
+   "src": "Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+   "zh": "适用于 Linux、Windows 和 macOS 的开源 16 MB Rust 版 OpenAI Skydive 替代品。<6 毫秒捕获，DeepSeek/G"
+  },
+  "1498030094": {
+   "by": "mymemory",
+   "src": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+   "zh": "开源 3D 角色编辑器，用于身体和面部雕刻、基于发束的头发造型、服装设计和动画。"
+  },
+  "1498578373": {
+   "by": "mymemory",
+   "src": "Caramel-2, a voice model that runs on your MacBook",
+   "zh": "Caramel-2，一款在您的MacBook上运行的语音模型"
   },
   "155220641": {
    "by": "llm",
@@ -6819,6 +6854,11 @@
    "by": "mymemory",
    "src": "One has no future if one couldn't teach themself.",
    "zh": "一个人如果不能自学，就没有未来。"
+  },
+  "180687624": {
+   "by": "mymemory",
+   "src": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+   "zh": "在容器、Kubernetes、代码仓库、云等中查找漏洞、配置错误、机密、SBOM"
   },
   "18106269": {
    "by": "mymemory",
@@ -6854,6 +6894,11 @@
    "by": "mymemory",
    "src": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
    "zh": "Postgres开发平台。Supabase为您提供了一个专用的Postgres数据库，用于构建您的Web、移动和人工智能应用程序。"
+  },
+  "234231371": {
+   "by": "mymemory",
+   "src": "⚡️ Express inspired web framework written in Go",
+   "zh": "⚡️ 以 Express 为灵感的 Go 语言 Web 框架"
   },
   "24195339": {
    "by": "mymemory",
@@ -7119,6 +7164,11 @@
    "by": "llm",
    "src": "YuE2: frontier music generation with symbolic planning, zero-shot covers, and agentic music editing.",
    "zh": "YuE2：具备符号规划、零样本翻唱与智能体式音乐编辑的前沿音乐生成"
+  },
+  "924058625": {
+   "by": "mymemory",
+   "src": "Community maintained hardware plugin for vLLM on Huawei Ascend",
+   "zh": "适用于华为昇腾的vLLM社区维护硬件插件"
   },
   "924706399": {
    "by": "llm",

@@ -42,6 +42,7 @@ def _load(conn: sqlite3.Connection) -> tuple[dict[int, dict[str, int]], dict[int
         series.setdefault(rid, {})[r["snap_date"]] = int(r["stars"])
         if rid not in meta:
             meta[rid] = {
+                "repo_id": rid,
                 "full_name": r["full_name"],
                 "language": r["language"] or "",
                 "description": r["description"] or "",
@@ -179,7 +180,7 @@ def compute_lab(conn: sqlite3.Connection, dates: list[str], summary: list[dict] 
 
     # 6) 今日新面孔：第一次出现在快照里的仓库（最早快照日 = latest）
     new_rows = conn.execute(
-        f"""SELECT r.full_name, r.language, r.description, s.stars
+        f"""SELECT r.repo_id, r.full_name, r.language, r.description, r.topics, s.stars
             FROM snapshot s JOIN repo r ON r.repo_id = s.repo_id
             WHERE s.snap_date = :latest AND {_ACTIVE}
               AND NOT EXISTS (SELECT 1 FROM snapshot s0

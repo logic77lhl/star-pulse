@@ -499,9 +499,9 @@ CSS = CSS + WEEKLY_CARDS_CSS
 
 
 def sitenav(active: str = "") -> str:
-    """站点导航。active 取 index / projects / codex，用于高亮当前页。
+    """站点导航。active 取 index / projects / codex / lab，用于高亮当前页。
 
-    三个视图是同一个产品的三个入口，导航必须在同一位置、同一套文案 ——
+    几个视图是同一个产品的几个入口，导航必须在同一位置、同一套文案 ——
     否则「从图鉴点进首页」之后就找不到回图鉴的路（此前正是如此）。
     """
     def item(href: str, label: str, key: str) -> str:
@@ -516,6 +516,7 @@ def sitenav(active: str = "") -> str:
         + item("index.html", "看板", "index")
         + item("projects.html", "项目名单", "projects")
         + item("codex.html", "卡库图鉴", "codex")
+        + item("lab.html", "数据实验室", "lab")
         + "</div>"
         '<a class="src" href="https://github.com/logic77lhl/star-pulse">GitHub ↗</a>'
         "</nav>"

@@ -989,6 +989,29 @@ def test_cards_build(tmp: Path) -> None:
     print("  [PASS] 卡片图鉴：一仓一卡、字段齐全、构建确定")
 
 
+def test_lab_build(tmp: Path) -> None:
+    """数据实验室：六个榜单可算、页面零 JS 零外部资源、重复构建确定。"""
+    from star_pulse import lab
+
+    settings, conn = _seed(tmp / "lab")
+    stats = lab.build_lab(settings, conn)
+    out = Path(stats["lab"])
+    html = out.read_text(encoding="utf-8")
+
+    assert stats["streak_top"], "应算出连涨榜榜首"
+    assert "连续上涨榜" in html and "异常暴增榜" in html and "类别增长榜" in html
+    assert "<script" not in html, "实验室页面必须零 JS"
+    externals = re.findall(r'(?:src|href)="(https?://[^"]+)"', html)
+    bad = [u for u in externals if not u.startswith("https://github.com/")]
+    assert not bad, f"lab.html 引用了外部资源：{bad[:3]}"
+    assert 'aria-current="page"' in html and "lab.html" in html, "导航应高亮实验室"
+
+    first = html
+    lab.build_lab(settings, conn)
+    assert out.read_text(encoding="utf-8") == first, "同一份数据重复构建必须字节一致"
+    print("  [PASS] 数据实验室：六个榜单可算、零 JS、零外部资源、构建确定")
+
+
 def main() -> int:
     print("star-pulse 回归测试")
     print("=" * 58)
@@ -1016,6 +1039,7 @@ def main() -> int:
         test_report_uses_translation_cache(tmp)
         test_topics_roundtrip(tmp)
         test_cards_build(tmp)
+        test_lab_build(tmp)
     print("=" * 58)
     print("全部通过")
     return 0

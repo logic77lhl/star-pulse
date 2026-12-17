@@ -18,7 +18,7 @@ import logging
 import sys
 from pathlib import Path
 
-from . import analyze, cards, db, github_api, i18n, llm, pipeline, render, retention
+from . import analyze, cards, db, github_api, i18n, lab, llm, pipeline, render, retention
 from . import site as site_builder
 from .config import load_settings
 from .net import BudgetExceeded, Http
@@ -243,6 +243,14 @@ def cmd_cards(settings, args) -> int:
     return 0
 
 
+def cmd_lab(settings, args) -> int:
+    """只生成数据实验室（docs/lab.html）。"""
+    conn = prepare(settings)
+    stats = lab.build_lab(settings, conn)
+    print(json.dumps(stats, ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_translate(settings, args) -> int:
     """给仓库简介生成中文译文，写入 data/i18n/zh.json。
 
@@ -387,6 +395,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("stats", help="查看快照覆盖情况")
     sub.add_parser("site", help="生成 docs/ 静态站点（GitHub Pages）")
     sub.add_parser("cards", help="只生成卡片图鉴（docs/codex.html + cards-data.js）")
+    sub.add_parser("lab", help="只生成数据实验室（docs/lab.html）")
 
     p_prune = sub.add_parser("prune", help="裁剪旧快照（保留最近 N 个，先记账再删）")
     p_prune.add_argument("--keep-days", type=int, default=0,
@@ -426,6 +435,7 @@ def main(argv: list[str] | None = None) -> int:
         "stats": cmd_stats,
         "site": cmd_site,
         "cards": cmd_cards,
+        "lab": cmd_lab,
         "prune": cmd_prune,
         "snapshot-count": cmd_snapshot_count,
     }

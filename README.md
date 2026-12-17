@@ -185,7 +185,8 @@ python -m star_pulse report --period this-week
 | `python -m star_pulse snapshot --repos a/b c/d` | 给指定仓库拍快照，用于验证 |
 | `python -m star_pulse report --period last-week` | 生成周报。**每周跑这个** |
 | `python -m star_pulse report --period 2026-09-06:2026-09-13` | 任意区间 |
-| `python -m star_pulse site` | 生成 `docs/` 在线看板（Pages 用） |
+| `python -m star_pulse site` | 生成 `docs/` 在线看板（Pages 用，含数据实验室与卡片图鉴） |
+| `python -m star_pulse lab` | 只生成数据实验室 `docs/lab.html` |
 | `python -m star_pulse translate` | 补齐缺失的中文简介翻译（增量，已缓存的不会重翻） |
 | `python -m star_pulse stats` | 查看快照覆盖情况 |
 | `python -m star_pulse rebuild` | 从 JSON 快照重建 SQLite |
@@ -355,6 +356,21 @@ CDN 不可达时页面变空白、折叠区里的 canvas 在展开前量不到�
 必须靠 `toggle` 事件延后创建）、以及离线时看不到图。
 
 同时输出 `docs/data.json` 供二次消费。
+
+### 数据实验室 `lab.html`
+
+同一份每日快照库，不引入任何新数据源，换六个角度再切一遍（纯服务端渲染、零 JS）：
+
+| 榜单 | 回答的问题 |
+|---|---|
+| 连续上涨榜 | 截至最新一天，谁连续多少天都在涨 |
+| 异常暴增榜 | 今日涨幅相对自身近 30 天波动的 z-score（今日至少 +20 星） |
+| 峰值回撤榜 | 当前星数相对历史峰值跌了多少 |
+| 类别增长榜 | 今天哪个分类合起来涨得最多（复用 `analyze.classify`） |
+| 历史单日纪录 | 所有相邻快照日里最大的单日新增 Top 10 |
+| 今日新面孔 | 第一次出现在快照里的仓库 |
+
+`python -m star_pulse site` 会自动生成 `docs/lab.html`（失败单独兜底，不影响看板）；页面导航与页脚都加了入口。
 
 ---
 

@@ -347,7 +347,7 @@ def _projects_page(
             ),
             more=f'<span class="more muted">共 {len(projects):,} 个</span>',
         )
-        + '<footer><a href="codex.html">卡库图鉴</a> · 由 '
+        + '<footer><a href="codex.html">卡库图鉴</a> · <a href="lab.html">数据实验室</a> · 由 '
           '<a href="https://github.com/logic77lhl/star-pulse">star-pulse</a> 自动生成。'
           '所有数值来自每日快照相减，未经任何模型改写。</footer>'
     )
@@ -576,7 +576,7 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
         + _panel("每天的情况", _daily_table(summary),
                  note="「新增星数合计」是当天全部追踪仓库的星数净增之和；首日没有对比基线。")
         + '<div id="reports">' + _panel("历史周报", reports_block) + "</div>"
-        + '<footer><a href="codex.html">卡库图鉴</a> · 由 '
+        + '<footer><a href="codex.html">卡库图鉴</a> · <a href="lab.html">数据实验室</a> · 由 '
           '<a href="https://github.com/logic77lhl/star-pulse">star-pulse</a> 自动生成。'
           '所有数值来自每日快照相减，未经任何模型改写。'
           '本页图表为服务端渲染的 SVG / CSS，不含任何外部脚本。</footer>'
@@ -631,6 +631,15 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
         log.exception("卡片图鉴生成失败，跳过（不影响看板与快照）")
         card_stats = {"error": "cards build failed"}
 
+    # 数据实验室：同样是构建产物，只读同一份快照库；失败单独兜底。
+    try:
+        from . import lab as lab_builder
+
+        lab_stats = lab_builder.build_lab(settings, conn, dates, summary)
+    except Exception:  # noqa: BLE001
+        log.exception("数据实验室生成失败，跳过（不影响看板与快照）")
+        lab_stats = {"error": "lab build failed"}
+
     return {
         "docs": str(docs),
         "snapshot_days": len(dates),
@@ -639,4 +648,5 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
         "index": str(docs / "index.html"),
         "projects": str(docs / "projects.html"),
         "cards": card_stats,
+        "lab": lab_stats,
     }

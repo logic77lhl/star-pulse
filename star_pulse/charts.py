@@ -22,6 +22,7 @@
 
 from __future__ import annotations
 
+import html as html_mod
 import math
 
 # 曲线配色。刻意不用主题令牌：这是「一组要互相区分」的色板，
@@ -215,11 +216,48 @@ def hbar_chart(labels: list[str], values: list[float], *, unit: str = "stars") -
     return '<div class="hbars">' + "".join(rows) + "</div>"
 
 
+def _short_desc(text: str, width: int = 110) -> str:
+    """按显示宽度截断简介（中日韩字符按 2 计），超长补省略号。
+
+    榜单空间有限，完整简介放不进两行；截断后由 CSS 做两行截断，
+    这里只兜底超长文本，避免 DOM 里塞进整段 README 式长句。
+    """
+    text = " ".join(text.split())
+    if not text:
+        return ""
+    used = 0
+    out: list[str] = []
+    for ch in text:
+        cw = 2 if ("\u3400" <= ch <= "\u9fff" or ch in "，。！？；：、（）《》“”‘’【】") else 1
+        if used + cw > width:
+            return "".join(out).rstrip() + "…"
+        out.append(ch)
+        used += cw
+    return text
+
+
+def _desc_for(r: dict, zh: dict[str, dict] | None, desc_key: str) -> tuple[str, str]:
+    """返回 (展示简介, lang)。有中文译文时优先中文，否则用原文（原文本身是中文时标 zh-CN）。
+
+    与项目名单页（site._project_table）同一口径：缓存里有译文就用译文，
+    不因为仓库改过简介就让榜单退回英文；translate 命令会用新原文刷新缓存。
+    """
+    desc = " ".join(str(r.get(desc_key) or "").split())
+    entry = (zh or {}).get(str(r.get("repo_id"))) or {}
+    zh_text = (entry.get("zh") or "").strip()
+    if zh_text:
+        return zh_text, "zh-CN"
+    if any("\u3400" <= ch <= "\u9fff" for ch in desc):
+        return desc, "zh-CN"
+    return desc, "en"
+
+
 def leaderboard(
     rows: list[dict], *, value_key: str = "delta", name_key: str = "full_name",
     meta_key: str = "language", stars_key: str = "stars", limit: int = 10,
+    zh: dict[str, dict] | None = None, desc_key: str = "description",
 ) -> str:
-    """「一目了然」榜单：名次 + 项目名 + 横向条 + 大号数字，按值排序。
+    """「一目了然」榜单：名次 + 项目名 + 横向条 + 大号数字 + 一句话简介。
 
     替代此前「表格 + 一列内联强度条」和「8 条相对增量折线」两种视图。
 
@@ -230,7 +268,9 @@ def leaderboard(
       * 每行是一个真实仓库，仓库名是真实文本（可被选中、可点、窄屏不缩放）；
       * 条长按峰值归一，第一名的条就是满格，量级一眼可分；
       * 数值用等宽大号字放在**行的右侧固定位置**，不与条抢空间；
-      * 前三名用琥珀金标记，其余灰；语言作为次要信息放在名字下方。
+      * 前三名用琥珀金标记，其余灰；语言作为次要信息放在名字下方；
+      * 每行第二行是仓库的一句话简介（中文译文优先、缺译文显示英文原文），
+        让「这个仓库是干啥的」不用点进 GitHub 就能看懂。
 
     纯 CSS，零 JS，停用脚本时仍是完整可读的榜单。
     """
@@ -251,6 +291,15 @@ def leaderboard(
         if isinstance(stars, (int, float)):
             meta.append(f"<span>★ {int(stars):,}</span>")
         meta_html = f'<span class="sub">{"".join(meta)}</span>' if meta else ""
+        desc_text, desc_lang = _desc_for(r, zh, desc_key)
+        if desc_text:
+            full_desc = " ".join(desc_text.split())
+            desc_html = (
+                f'<span class="lb-desc" lang="{desc_lang}" title="{html_mod.escape(full_desc)}">'
+                f'{html_mod.escape(_short_desc(full_desc))}</span>'
+            )
+        else:
+            desc_html = '<span class="lb-desc muted">（仓库未填写简介）</span>'
         top = " top" if i <= 3 else ""
         out.append(
             f'<div class="lb-row{top}" title="{name}　+{val:,}">'
@@ -260,6 +309,7 @@ def leaderboard(
             f'<span class="ext" aria-hidden="true">↗</span></a>{meta_html}</span>'
             f'<span class="lb-track"><i style="width:{width:.2f}%"></i></span>'
             f'<span class="lb-val">+{val:,}</span>'
+            f"{desc_html}"
             f"</div>"
         )
     return '<div class="leaderboard">' + "".join(out) + "</div>"

@@ -92,7 +92,7 @@ def weekly_gain(conn: sqlite3.Connection, start: str, end: str, max_span_days: i
 
 # 严格区间增长榜：只比较**两端都有快照**的仓库，所有人窗口完全一致。
 _RANGE_GAIN_SQL = """
-SELECT r.repo_id, r.full_name, r.language,
+SELECT r.repo_id, r.full_name, r.language, r.description,
        s1.stars - s0.stars AS delta,
        s1.stars AS stars_after
 FROM snapshot s1
@@ -397,7 +397,7 @@ def daily_gain(
     limit_sql = f"LIMIT {int(limit)}" if limit else ""
     rows = conn.execute(
         f"""
-        SELECT r.full_name, r.language,
+        SELECT r.repo_id, r.full_name, r.language, r.description,
                s1.stars - s0.stars AS delta,
                s1.stars AS stars
         FROM snapshot s1

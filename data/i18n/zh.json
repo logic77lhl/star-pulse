@@ -280,6 +280,11 @@
    "src": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a spec",
    "zh": "面向 Claude 技能系统的攻防安全技能库，每个技能都是结构化的 SKILL.md 方法论"
   },
+  "1172963839": {
+   "by": "mymemory",
+   "src": "OpenAI Plugins",
+   "zh": "OpenAI 插件"
+  },
   "1173845549": {
    "by": "mymemory",
    "src": "SwiftUI agent skill for Claude Code, Codex, and other AI tools.",
@@ -291,9 +296,9 @@
    "zh": "一个群体智慧沟通平台"
   },
   "1177402105": {
-   "by": "llm",
-   "src": "Write HTML. Render video. Built for agents.",
-   "zh": "写 HTML、渲染视频，为智能体而生"
+   "by": "mymemory",
+   "src": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+   "zh": "开源 AI 视频编辑器：使用 Claude Code、Codex 或免费的 Studio 应用编辑您自己的视频片段，或创建和重制任何视频。编写 HTML，渲染 "
   },
   "1178737655": {
    "by": "llm",
@@ -361,9 +366,9 @@
    "zh": "使用代理对任何内容进行反向工程，从应用行为到本机二进制文件。"
   },
   "1211139949": {
-   "by": "llm",
-   "src": "Agent skill for beautiful, verifiable architecture, workflow, sequence, data-flow, and lifecycle diagrams—self-contained HTML with motion and crisp export.",
-   "zh": "生成漂亮且可验证的架构、流程、时序与数据流图的 Agent 技能，自包含 HTML 带动效"
+   "by": "mymemory",
+   "src": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso",
+   "zh": "将任何想法、计划或代码库转化为交互式图表或一页式答案：10 种图表类型、架构诊断、故事视频和 PR 演练。适用于 Claude Code、Codex、Curso"
   },
   "1211752857": {
    "by": "mymemory",
@@ -371,9 +376,9 @@
    "zh": "[ECCV 2026最佳论文奖候选人] LingBot-Map ：用于流式3D重建的几何上下文变换器"
   },
   "1212769188": {
-   "by": "llm",
-   "src": "38 editorial diagram types for Claude Code, Codex, and Pi. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
-   "zh": "面向 Claude Code、Codex 与 Pi 的 38 种编辑级图表版式，自包含 HTML + SVG，无阴影、不用 Mermaid"
+   "by": "mymemory",
+   "src": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+   "zh": "适用于 Claude Code、Codex、GitHub Copilot、Cursor、Factory Droid、Qoder 和 Pi 的编辑图表设计。54 "
   },
   "1215145625": {
    "by": "mymemory",
@@ -431,9 +436,9 @@
    "zh": "让编程智能体不再把答案埋在废话里，对 ADHD 友好的输出风格技能"
   },
   "1241960226": {
-   "by": "llm",
-   "src": "Fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-",
-   "zh": "在阿里规模上验证过的混合架构代码评审工具：确定性流水线 + LLM 智能体，行级精确评论"
+   "by": "mymemory",
+   "src": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,",
+   "zh": "安全、快速、高效，经阿里巴巴规模的实战检验。混合架构代码评审工具：确定性管道 + LLM 代理、精确的行级注释、内置多语言规则集（NPE、"
   },
   "1246148135": {
    "by": "mymemory",
@@ -481,9 +486,9 @@
    "zh": "适用于Metal、CUDA和Vulkan的大语言模型（LLM）推理引擎。"
   },
   "1277471539": {
-   "by": "llm",
-   "src": "A spy satellite simulator in your browser, except the data is real. Live open source spatial intelligence on a photorealistic 3D globe.",
-   "zh": "浏览器里的间谍卫星模拟器，但数据是真的：在写实 3D 地球上做开源空间情报"
+   "by": "mymemory",
+   "src": "God's Eye View: a spy satellite simulator in your browser, except the data is real. Live open source spatial intelligence on a photorealistic 3D globe. Official site: godseyeview.ai",
+   "zh": "上帝视角：一款浏览器中的间谍卫星模拟器，但数据却是真实的。在逼真的3D地球仪上实时显示开源空间情报。官方网站：godseyeview.ai"
   },
   "1278676884": {
    "by": "mymemory",
@@ -2506,9 +2511,9 @@
    "zh": "用 AI 与 Blender 配合游戏内的模型贴图，制作 GTA 风格三维模型与场景（早期版本）"
   },
   "1359648985": {
-   "by": "llm",
-   "src": "按性价比排序的循证生活指南：长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
-   "zh": "按性价比排序的循证生活指南：健康长寿、急救、理财、法律、婚育、创业等，每条注明成本与证据等级"
+   "by": "mymemory",
+   "src": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
+   "zh": "高性价比人生指南：长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始"
   },
   "1359667932": {
    "by": "llm",
@@ -6765,6 +6770,31 @@
    "src": "A good looking terminal emulator which mimics the old cathode display...",
    "zh": "一款好看的终端模拟器，模拟老式阴极射线管显示器的观感"
   },
+  "1485695793": {
+   "by": "mymemory",
+   "src": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, An",
+   "zh": "使用纯 Three.js 和 Canvas 代码重现 100 多个热门 YouTube 3D 和动画频道的视觉风格（Vox、Kurzgesagt、Fern、3B"
+  },
+  "1486230957": {
+   "by": "mymemory",
+   "src": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+   "zh": "VODKA — 由 skuza 开发的高性能 Windows D3D12 Xbox 系列兼容层和桌面启动器。社区：https://fluxer.gg/KWtkS"
+  },
+  "1494133523": {
+   "by": "mymemory",
+   "src": "Free order flow terminal for crypto. Footprints, delta clusters, CVD, TPO, DOM, tick replay. Windows and macOS.",
+   "zh": "免费的加密货币订单流终端。足迹、δ集群、CVD、TPO、DOM、TICK回放。Windows和macOS。"
+  },
+  "1496974666": {
+   "by": "mymemory",
+   "src": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+   "zh": "适用于 macOS、Windows 和 Linux 的 OpenAI Skydive 最佳开源替代品。使用 ChatGPT 或 Gemini Live 通过语音"
+  },
+  "1497050842": {
+   "by": "mymemory",
+   "src": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+   "zh": "OpenAI Skydive 的首选开源替代品。说出来，就能实现。适用于 macOS 的语音 + 屏幕代理，可与任何模型配合使用。"
+  },
   "155220641": {
    "by": "llm",
    "src": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
@@ -7124,6 +7154,11 @@
    "by": "mymemory",
    "src": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federa",
    "zh": "🌊 原始代理线束。部署智能多玩家群体，协调自主工作流程，构建对话式人工智能系统。具有自适应记忆、自我学习智能、federa"
+  },
+  "997390194": {
+   "by": "mymemory",
+   "src": "Autonomous Hacking Agent for Red Team",
+   "zh": "用于红队的自主黑客代理"
   },
   "997737944": {
    "by": "mymemory",

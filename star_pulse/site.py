@@ -440,7 +440,9 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
     if len(dates) >= 2:
         ranked, comparable = analyze.range_gain(conn, first, latest, limit=10)
         cumulative = [
-            {"full_name": r["full_name"], "delta": r["delta"],
+            {"repo_id": r["repo_id"], "full_name": r["full_name"],
+             "description": r.get("description") or "",
+             "delta": r["delta"],
              "stars": r["stars_after"], "language": r.get("language")}
             for r in ranked
         ]
@@ -465,11 +467,11 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
 
     # ── 视图：横向条榜（替代表格与那张 8 条折线） ──
     daily_block = (
-        charts.leaderboard(daily_top, limit=10)
+        charts.leaderboard(daily_top, limit=10, zh=zh)
         if daily_top else '<p class="muted">只有一天数据，还无法计算单日涨幅。</p>'
     )
     cumulative_block = (
-        charts.leaderboard(cumulative, limit=10)
+        charts.leaderboard(cumulative, limit=10, zh=zh)
         if cumulative else '<p class="muted">只有一天数据，还无法计算累计增长。</p>'
     )
 
@@ -523,12 +525,13 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
         + banner
         # 01 · 两个榜并排，各自先给一句答案
         + _section_cap("01", "今天谁在涨", f"窗口 {dates[-2]} → {latest}" if len(dates) >= 2 else "")
-        + '<div class="grid-2" id="daily">'
+        + '<div class="grid-2 even" id="daily">'
         + _panel(
             "当日涨幅榜",
             daily_block,
             conclusion=_concl("daily_top"),
             note=f"窗口 {dates[-2]} → {latest}。只比较相邻两个快照日，两个日期都真实存在，口径最干净。"
+            "<br>每行下方是该仓库的一句话简介：有译文时优先显示中文机翻，缺译文时显示英文原文。"
             if len(dates) >= 2 else "",
             more=f'<a class="more" href="projects.html">查看全部 {len(projects):,} 个项目 →</a>',
         )
@@ -539,6 +542,7 @@ def build_site(settings: Settings, conn: sqlite3.Connection) -> dict:
             note=(
                 f"窗口 {first} → {latest}。只统计<b>两端都有快照</b>的 {comparable:,} 个仓库 ——"
                 f"窗口对所有人一致才可比；中途进池的仓库不参与，避免把 3 天的增量和 26 天的增量放在一起排名。"
+                f"<br>每行下方是仓库简介：有译文时优先显示中文机翻，缺译文时显示英文原文。"
             ) if len(dates) >= 2 else "",
         )
         + "</div>"

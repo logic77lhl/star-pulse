@@ -224,6 +224,10 @@ def test_site_build(tmp: Path) -> None:
     assert "领涨仓库走势" not in index, "多序列折线已移除，不要再把它加回来"
     assert 'class="takeaway"' in index, "看板必须有结论句（答案前置）"
     assert 'class="leaderboard"' in index, "榜单应为一目了然的横向条榜"
+    # 榜单每行要带一句话简介，读者不用点进 GitHub 就知道仓库是干啥的
+    assert 'class="lb-desc"' in index, "榜单每行应显示仓库简介"
+    assert "Output style rules that make a coding agent lead with the next action" in index, \
+        "榜单应包含仓库简介原文（无中文译文时的回退）"
     assert "narration" in (docs / "data.json").read_text(encoding="utf-8"), \
         "data.json 必须带上结论层，供周报口播 / 图文复用"
 
@@ -292,8 +296,10 @@ def test_site_chinese(tmp: Path) -> None:
 
     docs = Path(site_builder.build_site(settings, conn)["docs"])
     html = (docs / "projects.html").read_text(encoding="utf-8")
+    index = (docs / "index.html").read_text(encoding="utf-8")
 
     assert "这是一条测试译文" in html, "缓存里的中文译文没被渲染出来"
+    assert "这是一条测试译文" in index, "首页榜单应优先显示缓存里的中文简介"
     # 没译到的行必须回退英文，而不是留白（简介会被截断到 80 字并压平空白）
     fallback = escape(" ".join(other_english.split())[:40])
     assert f">{fallback}" in html, "未翻译的行应回退显示英文原文"

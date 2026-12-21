@@ -1,6 +1,6 @@
-# GitHub 星耀榜 · 2026-W50
+# GitHub 星耀榜 · 2026-W51
 
-统计周期：**2026-12-07 ~ 2026-12-13**（UTC+8）　｜　数据截至：2026-12-14　｜　快照覆盖：91 天
+统计周期：**2026-12-14 ~ 2026-12-20**（UTC+8）　｜　数据截至：2026-12-21　｜　快照覆盖：98 天
 
 ---
 
@@ -8,26 +8,26 @@
 
 | 排名 | 项目 | 本周新增 | 总星 | 语言 | 分类 | 一句话 |
 |---:|---|---:|---:|---|---|---|
-| 1 | [larpcity/larp](https://github.com/larpcity/larp) | +10,590 | 16,565 | HLSL | 其他 | LarpCity main repository. |
-| 2 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | +9,899 | 21,204 | Rust | Agent Skill | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent al… |
-| 3 | [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything) | +5,904 | 6,686 | JavaScript | Agent Skill | Game-Anything: Play Games. Learn Anything |
-| 4 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | +5,000 | 210,985 | JavaScript | Agent Skill | 让 AI 智能体像房间里最懒的资深工程师那样思考：最好的代码是你从没写过的代码 |
-| 5 | [mattpocock/skills](https://github.com/mattpocock/skills) | +4,599 | 345,889 | Shell | Agent Skill | 面向真正工程师的技能集，直接来自作者的 .agents 目录 |
-| 6 | [tt-a1i/archify](https://github.com/tt-a1i/archify) | +4,581 | 109,186 | JavaScript | Agent Skill | 生成漂亮且可验证的架构、流程、时序与数据流图的 Agent 技能，自包含 HTML 带动效 |
-| 7 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | +4,282 | 322,026 | JavaScript | Agent Skill | 智能体运行框架的性能优化系统：技能、直觉、记忆与安全，面向各类编程智能体 |
-| 8 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | +3,961 | 100,661 | TypeScript | Agent Skill | 写 HTML、渲染视频，为智能体而生 |
-| 9 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | +3,676 | 86,491 | JavaScript | Agent Skill | 用于多阶段安全审核的编码代理技能，具有经过独立验证的机器可读结果 |
-| 10 | [obra/superpowers](https://github.com/obra/superpowers) | +3,058 | 336,994 | Shell | Agent Skill | 有效的代理技能框架和软件开发方法。 |
-| 11 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | +3,040 | 126,597 | Python | 媒体生成 | 开源全本地的 ElevenLabs 替代：声音克隆、设计、视频配音与有声书，支持 646 种语言 |
-| 12 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | +2,839 | 125,895 | Rust | Agent Skill | 让您的人工智能更好地进行设计的设计语言。 |
-| 13 | [RinDig/icm-architect](https://github.com/RinDig/icm-architect) | +2,800 | 10,160 | Python | Agent Skill | Agent skill: design any process, idea, or problem into an ICM workspac… |
-| 14 | [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV) | +2,766 | 3,088 | C++ | 其他 |  |
-| 15 | [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM) | +2,757 | 7,248 | C++ | 开发工具 | Run macOS apps on Windows in their own windows. WSM manages the runtim… |
-| 16 | [Niko1221/Strata](https://github.com/Niko1221/Strata) | +2,725 | 56,727 | C++ | 模型与训练 | Big AI models on any consumer hardware: one-click install for Windows … |
-| 17 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | +2,414 | 10,270 | Python | Agent Skill | Autonomous Hacking Agent for Red Team |
-| 18 | [thesysdev/openui](https://github.com/thesysdev/openui) | +2,323 | 21,691 | TypeScript | Agent Skill | The Open Standard for Generative UI |
-| 19 | [xikhar/pixelcore](https://github.com/xikhar/pixelcore) | +1,914 | 2,733 | JavaScript | Agent Skill | An Agent Skill for making pixel art games and animations |
-| 20 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | +1,860 | 81,791 | HTML | Agent Skill | 面向 Claude Code、Codex 与 Pi 的 38 种编辑级图表版式，自包含 HTML + SVG，无阴影、不用 Mermaid |
+| 1 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | +8,857 | 19,127 | Python | Agent Skill | 用于红队的自主黑客代理 |
+| 2 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | +8,195 | 110,577 | TypeScript | Agent Skill | 开源 AI 视频编辑器：使用 Claude Code、Codex 或免费的 Studio 应用编辑您自己的视频片段，或创建和重制任何视频。编… |
+| 3 | [mattpocock/skills](https://github.com/mattpocock/skills) | +6,337 | 353,013 | Shell | Agent Skill | 面向真正工程师的技能集，直接来自作者的 .agents 目录 |
+| 4 | [skuza-oss/vodka](https://github.com/skuza-oss/vodka) | +6,150 | 14,959 | HLSL | 其他 | VODKA — 由 skuza 开发的高性能 Windows D3D12 Xbox 系列兼容层和桌面启动器。社区：https://fluxe… |
+| 5 | [tiann/iDroid](https://github.com/tiann/iDroid) | +4,877 | 17,021 | C++ | 其他 | Open an app. You're in iOS. |
+| 6 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | +4,637 | 18,059 | TypeScript | 媒体生成 | 跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 ／ Cross-p… |
+| 7 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) ⚠️ 星叉比异常 | +3,971 | 216,603 | JavaScript | Agent Skill | 让 AI 智能体像房间里最懒的资深工程师那样思考：最好的代码是你从没写过的代码 |
+| 8 | [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | +3,441 | 3,937 | HTML | Agent Skill | 使用纯 Three.js 和 Canvas 代码重现 100 多个热门 YouTube 3D 和动画频道的视觉风格（Vox、Kurzgesa… |
+| 9 | [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote) | +3,431 | 6,412 | C | 本地优先 | The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omar… |
+| 10 | [obra/superpowers](https://github.com/obra/superpowers) | +3,362 | 340,883 | Shell | Agent Skill | 有效的代理技能框架和软件开发方法。 |
+| 11 | [ACE-Music/ACE-Music-V1-Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) | +3,243 | 5,415 | Python | 模型与训练 | ACE Music V1 Flash: text to whole songs on your own computer, streamed… |
+| 12 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | +3,051 | 130,401 | Python | 媒体生成 | 开源全本地的 ElevenLabs 替代：声音克隆、设计、视频配音与有声书，支持 646 种语言 |
+| 13 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | +2,947 | 27,670 | Rust | Agent Skill | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent al… |
+| 14 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | +2,532 | 325,127 | JavaScript | Agent Skill | 智能体运行框架的性能优化系统：技能、直觉、记忆与安全，面向各类编程智能体 |
+| 15 | [tt-a1i/archify](https://github.com/tt-a1i/archify) | +2,499 | 112,405 | JavaScript | Agent Skill | 将任何想法、计划或代码库转化为交互式图表或一页式答案：10 种图表类型、架构诊断、故事视频和 PR 演练。适用于 Claude Code、C… |
+| 16 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | +2,240 | 128,532 | Rust | Agent Skill | 让您的人工智能更好地进行设计的设计语言。 |
+| 17 | [future-agi/omega](https://github.com/future-agi/omega) | +2,049 | 2,211 | TypeScript | Agent Skill | Next-generation open-source framework for long-running, self-improving… |
+| 18 | [mksglu/context-mode](https://github.com/mksglu/context-mode) ⚠️ 星叉比异常 | +1,804 | 41,487 | JavaScript | Agent Skill | 人工智能编码代理的上下文窗口优化。沙盒工具输出（减少98 ％ ） ，保持会话内存，并通过MCP +钩子在17个平台上强制路由。 |
+| 19 | [lostfnm/hotd0g](https://github.com/lostfnm/hotd0g) | +1,797 | 2,391 | Objective-C | 其他 |  |
+| 20 | [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) | +1,718 | 8,137 | Python | 本地优先 | Your own uncensored AI on your computer or phone. One command checks y… |
 
 ## 新项目榜（周期内创建，按当前总星排序）
 
@@ -35,48 +35,50 @@
 
 | 排名 | 项目 | 当前星数 | 创建日期 | 语言 | 分类 |
 |---:|---|---:|---|---|---|
-| 1 | [tiann/iDroid](https://github.com/tiann/iDroid) | 12,144 | 2026-12-09 | C++ | 其他 |
-| 2 | [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) | 6,419 | 2026-12-10 | Python | 本地优先 |
-| 3 | [RitOnchain/awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading) | 4,540 | 2026-12-08 | Python | Agent Skill |
-| 4 | [51bodila/quant-trading-math](https://github.com/51bodila/quant-trading-math) | 3,837 | 2026-12-09 | Python | 科研教育 |
-| 5 | [anshpay/simbox](https://github.com/anshpay/simbox) | 3,230 | 2026-12-08 | Python | 开发工具 |
-| 6 | [Misakago/banana-live2d-studio](https://github.com/Misakago/banana-live2d-studio) | 3,176 | 2026-12-09 | TypeScript | Agent Skill |
-| 7 | [QwenLM/Qwen-SVG](https://github.com/QwenLM/Qwen-SVG) | 3,165 | 2026-12-08 | — | 可视化 |
-| 8 | [sai2fast/zword](https://github.com/sai2fast/zword) | 2,874 | 2026-12-07 | Rust | Agent Skill |
-| 9 | [RitOnchain/awesome-free-ai-apis](https://github.com/RitOnchain/awesome-free-ai-apis) | 2,784 | 2026-12-10 | Python | 模型与训练 |
-| 10 | [ACE-Music/ACE-Music-V1-Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) | 2,172 | 2026-12-11 | Python | 模型与训练 |
-| 11 | [anomalyco/tear](https://github.com/anomalyco/tear) | 1,753 | 2026-12-10 | TypeScript | 模型与训练 |
-| 12 | [shengshu-ai/Vidu-S3](https://github.com/shengshu-ai/Vidu-S3) | 1,666 | 2026-12-07 | Python | 其他 |
-| 13 | [anomalyco/blood](https://github.com/anomalyco/blood) | 1,662 | 2026-12-12 | — | 开发工具 |
-| 14 | [facebookresearch/universal-brain](https://github.com/facebookresearch/universal-brain) | 1,571 | 2026-12-09 | Jupyter Notebook | 模型与训练 |
-| 15 | [MeshInfiltratorGuide/Lossless-Scaling-2026](https://github.com/MeshInfiltratorGuide/Lossless-Scaling-2026) | 1,452 | 2026-12-12 | HTML | 媒体生成 |
-| 16 | [liebridunin1973/meshmuse](https://github.com/liebridunin1973/meshmuse) | 1,451 | 2026-12-07 | — | MCP |
-| 17 | [petergpt/cpp-3d-styles](https://github.com/petergpt/cpp-3d-styles) | 1,429 | 2026-12-11 | C++ | 可视化 |
-| 18 | [MeshInfiltratorGuide/Lossless-Scaling-Desktop](https://github.com/MeshInfiltratorGuide/Lossless-Scaling-Desktop) | 1,361 | 2026-12-12 | HTML | 媒体生成 |
-| 19 | [erkamyaman/sleepytoken](https://github.com/erkamyaman/sleepytoken) | 1,292 | 2026-12-08 | Rust | Agent Skill |
-| 20 | [warpdotdev/open-factory-spec](https://github.com/warpdotdev/open-factory-spec) | 1,269 | 2026-12-09 | — | Agent Skill |
+| 1 | [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | 36,046 | 2026-12-15 | Python | Agent Skill |
+| 2 | [anthropics/rattle](https://github.com/anthropics/rattle) | 25,561 | 2026-12-17 | Rust | 其他 |
+| 3 | [the-shop/mitnc](https://github.com/the-shop/mitnc) | 11,927 | 2026-12-19 | — | Agent Skill |
+| 4 | [jonathanmuller/NoModem](https://github.com/jonathanmuller/NoModem) | 7,543 | 2026-12-17 | C | 其他 |
+| 5 | [saadkamal/opensky](https://github.com/saadkamal/opensky) | 6,585 | 2026-12-14 | JavaScript | Agent Skill |
+| 6 | [azakhary/humanoit](https://github.com/azakhary/humanoit) | 5,390 | 2026-12-15 | JavaScript | 可视化 |
+| 7 | [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 4,493 | 2026-12-15 | Rust | Agent Skill |
+| 8 | [SirilLM/siri-llm](https://github.com/SirilLM/siri-llm) | 2,387 | 2026-12-16 | JavaScript | 模型与训练 |
+| 9 | [Bndrwe/bob](https://github.com/Bndrwe/bob) | 2,356 | 2026-12-18 | Python | 可视化 |
+| 10 | [emberian/swarmholler](https://github.com/emberian/swarmholler) | 1,989 | 2026-12-16 | Python | 本地优先 |
+| 11 | [ChipBeeRegister/Lossless-Scaling-2026](https://github.com/ChipBeeRegister/Lossless-Scaling-2026) | 1,874 | 2026-12-20 | HTML | 媒体生成 |
+| 12 | [nexu-io/opentv](https://github.com/nexu-io/opentv) | 1,775 | 2026-12-14 | TypeScript | Agent Skill |
+| 13 | [TiElixir/blender-anything](https://github.com/TiElixir/blender-anything) | 1,586 | 2026-12-16 | Python | Agent Skill |
+| 14 | [khanhduytran0/3uFPSync](https://github.com/khanhduytran0/3uFPSync) | 1,566 | 2026-12-19 | Python | 其他 |
+| 15 | [stefaniaeth2/uncensored-ai-photo-video-generator](https://github.com/stefaniaeth2/uncensored-ai-photo-video-generator) | 1,445 | 2026-12-18 | — | 媒体生成 |
+| 16 | [51bodila/101-percent-of-astra-6.3](https://github.com/51bodila/101-percent-of-astra-6.3) | 1,431 | 2026-12-17 | PowerShell | Agent Skill |
+| 17 | [IA-pour-adultes/ai-best-video-tool](https://github.com/IA-pour-adultes/ai-best-video-tool) | 1,241 | 2026-12-14 | — | 媒体生成 |
+| 18 | [web-casa/divemakeup](https://github.com/web-casa/divemakeup) | 1,180 | 2026-12-17 | Go | Agent Skill |
+| 19 | [yushu-ing/MacOverseas](https://github.com/yushu-ing/MacOverseas) | 1,167 | 2026-12-16 | Swift | 其他 |
+| 20 | [RitOnchain/opentick](https://github.com/RitOnchain/opentick) | 991 | 2026-12-19 | HTML | 本地优先 |
 
 ## 分类透视
 
 | 分类 | 数量 | 占比 |
 |---|---:|---:|
-| Agent Skill | 15 | 75% |
-| 其他 | 2 | 10% |
-| 媒体生成 | 1 | 5% |
-| 开发工具 | 1 | 5% |
+| Agent Skill | 12 | 60% |
+| 其他 | 3 | 15% |
+| 媒体生成 | 2 | 10% |
+| 本地优先 | 2 | 10% |
 | 模型与训练 | 1 | 5% |
 
 ## 数据质量
 
-- 快照覆盖 **91 天**（2026-09-14 ~ 2026-12-14），累计 71,980 条记录
+- 快照覆盖 **98 天**（2026-09-14 ~ 2026-12-21），累计 77,576 条记录
 - 增量时间跨度上限 **10 天**，超出即剔除
-- 因跨度超限被剔除 **11** 个仓库（快照断档导致，非同口径比较）
-  - hindsightai/hindsight：跨度 73 天，+28,322（2026-09-30 → 2026-12-12）
-  - rohitg00/ai-engineering-from-scratch：跨度 70 天，+21,201（2026-09-30 → 2026-12-09）
-  - mksglu/context-mode：跨度 57 天，+8,002（2026-10-17 → 2026-12-13）
-  - xtool-org/xtool：跨度 58 天，+6,923（2026-10-15 → 2026-12-12）
-  - ruvnet/ruflo：跨度 50 天，+6,132（2026-10-21 → 2026-12-10）
-- 未发现疑似刷星迹象
+- 因跨度超限被剔除 **5** 个仓库（快照断档导致，非同口径比较）
+  - horizon-rust/horizon：跨度 61 天，+14,701（2026-10-17 → 2026-12-17）
+  - Leonxlnx/cinetic：跨度 69 天，+5,116（2026-10-12 → 2026-12-20）
+  - Zaneris/passenger：跨度 54 天，+1,976（2026-10-25 → 2026-12-18）
+  - jamwithai/production-agentic-rag-course：跨度 74 天，+1,519（2026-10-04 → 2026-12-17）
+  - php/php-src：跨度 56 天，+430（2026-10-24 → 2026-12-19）
+- 疑似刷星标记 **2** 个（仅标注，未剔除）
+  - DietrichGebert/ponytail：星叉比异常
+  - mksglu/context-mode：星叉比异常
 
 ---
 

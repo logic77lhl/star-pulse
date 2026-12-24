@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T08:21:17+08:00",
+ "generated_at": "2026-12-24T08:10:58+08:00",
  "tz_offset_hours": 8,
  "snapshot_dates": [
   "2026-09-14",
@@ -101,10 +101,11 @@
   "2026-12-20",
   "2026-12-21",
   "2026-12-22",
-  "2026-12-23"
+  "2026-12-23",
+  "2026-12-24"
  ],
- "tracked_repos": 11165,
- "latest_date": "2026-12-23",
+ "tracked_repos": 11202,
+ "latest_date": "2026-12-24",
  "daily_summary": [
   {
    "date": "2026-09-14",
@@ -1205,6 +1206,17 @@
    "top_delta": 2280,
    "new_repos": 37,
    "prev": "2026-12-22"
+  },
+  {
+   "date": "2026-12-24",
+   "repos": 800,
+   "is_first": false,
+   "total_gain": 27293,
+   "gainers": 232,
+   "top_name": "anomalyco/blood",
+   "top_delta": 3569,
+   "new_repos": 46,
+   "prev": "2026-12-23"
   }
  ],
  "cumulative_top": [
@@ -1212,225 +1224,225 @@
    "repo_id": 1206390571,
    "full_name": "debpalash/VoiceStudio",
    "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
-   "delta": 106740,
-   "stars": 134168,
+   "delta": 107292,
+   "stars": 134720,
    "language": "Python"
   },
   {
    "repo_id": 1148788086,
    "full_name": "mattpocock/skills",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
-   "delta": 93969,
-   "stars": 355440,
+   "delta": 94731,
+   "stars": 356202,
    "language": "Shell"
   },
   {
    "repo_id": 1266797999,
    "full_name": "DietrichGebert/ponytail",
    "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
-   "delta": 80765,
-   "stars": 218332,
+   "delta": 81272,
+   "stars": 218839,
    "language": "JavaScript"
   },
   {
    "repo_id": 1359648985,
    "full_name": "eternity4719/HowToLiveBetter",
    "description": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
-   "delta": 79689,
-   "stars": 79904,
+   "delta": 79756,
+   "stars": 79971,
    "language": "HTML"
   },
   {
    "repo_id": 1136590548,
    "full_name": "affaan-m/ECC",
    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-   "delta": 68988,
-   "stars": 326869,
+   "delta": 69598,
+   "stars": 327479,
    "language": "JavaScript"
   },
   {
    "repo_id": 1177402105,
    "full_name": "heygen-com/hyperframes",
    "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
-   "delta": 62461,
-   "stars": 112177,
+   "delta": 63163,
+   "stars": 112879,
    "language": "TypeScript"
   },
   {
    "repo_id": 1211139949,
    "full_name": "tt-a1i/archify",
    "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso",
-   "delta": 52240,
-   "stars": 113400,
+   "delta": 52530,
+   "stars": 113690,
    "language": "JavaScript"
   },
   {
    "repo_id": 1212769188,
    "full_name": "cathrynlavery/diagram-design",
    "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
-   "delta": 44244,
-   "stars": 83612,
+   "delta": 44421,
+   "stars": 83789,
    "language": "HTML"
   },
   {
    "repo_id": 1277471539,
    "full_name": "bilawalsidhu/gods-eye-view",
    "description": "God's Eye View: a spy satellite simulator in your browser, except the data is real. Live open source spatial intelligence on a photorealistic 3D globe. Official site: godseyeview.ai",
-   "delta": 37658,
-   "stars": 70002,
+   "delta": 37724,
+   "stars": 70068,
    "language": "JavaScript"
   },
   {
    "repo_id": 1241960226,
    "full_name": "alibaba/open-code-review",
    "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,",
-   "delta": 36178,
-   "stars": 59982,
+   "delta": 36544,
+   "stars": 60348,
    "language": "Go"
   }
  ],
  "cumulative_comparable": 202,
  "daily_top": [
   {
+   "repo_id": 1493371032,
+   "full_name": "anomalyco/blood",
+   "language": "C",
+   "description": "A stupidly fast language for building anything.",
+   "delta": 3569,
+   "stars": 7343
+  },
+  {
+   "repo_id": 1308157901,
+   "full_name": "NVIDIA/NOCA",
+   "language": "Python",
+   "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+   "delta": 2425,
+   "stars": 11137
+  },
+  {
    "repo_id": 1503277210,
    "full_name": "the-shop/mitnc",
    "language": null,
    "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-   "delta": 2280,
-   "stars": 21989
-  },
-  {
-   "repo_id": 1500835946,
-   "full_name": "anthropics/rattle",
-   "language": "Rust",
-   "description": "",
-   "delta": 1652,
-   "stars": 31502
+   "delta": 1454,
+   "stars": 23443
   },
   {
    "repo_id": 1497050842,
    "full_name": "walidboulanouar/freefall",
    "language": "Python",
    "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-   "delta": 1553,
-   "stars": 40185
+   "delta": 1410,
+   "stars": 41595
   },
   {
-   "repo_id": 1393935935,
-   "full_name": "Leonxlnx/cinetic",
-   "language": "TypeScript",
-   "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
-   "delta": 1436,
-   "stars": 10425
-  },
-  {
-   "repo_id": 1189671154,
-   "full_name": "google/GNM",
+   "repo_id": 1106996539,
+   "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
    "language": "Python",
-   "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
-   "delta": 1414,
-   "stars": 8194
+   "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+   "delta": 1197,
+   "stars": 168504
   },
   {
-   "repo_id": 1493371032,
-   "full_name": "anomalyco/blood",
-   "language": "C",
-   "description": "A stupidly fast language for building anything.",
-   "delta": 983,
-   "stars": 3774
-  },
-  {
-   "repo_id": 1500399727,
-   "full_name": "jonathanmuller/NoModem",
-   "language": "C",
-   "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
-   "delta": 968,
-   "stars": 10582
-  },
-  {
-   "repo_id": 1206390571,
-   "full_name": "debpalash/VoiceStudio",
+   "repo_id": 1505220364,
+   "full_name": "21ar/open-ui",
    "language": "Python",
-   "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
-   "delta": 932,
-   "stars": 134168
+   "description": "A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.",
+   "delta": 902,
+   "stars": 3590
   },
   {
-   "repo_id": 1247321833,
-   "full_name": "openhackai/OpenHack",
-   "language": "TypeScript",
-   "description": "The #1 Open Source Pentest Harness",
-   "delta": 834,
-   "stars": 4975
+   "repo_id": 1500835946,
+   "full_name": "anthropics/rattle",
+   "language": "Rust",
+   "description": "",
+   "delta": 901,
+   "stars": 32403
+  },
+  {
+   "repo_id": 1121759870,
+   "full_name": "kalil0321/reverse-api-engineer",
+   "language": "Python",
+   "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+   "delta": 777,
+   "stars": 8567
   },
   {
    "repo_id": 1148788086,
    "full_name": "mattpocock/skills",
    "language": "Shell",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
-   "delta": 743,
-   "stars": 355440
+   "delta": 762,
+   "stars": 356202
+  },
+  {
+   "repo_id": 1177402105,
+   "full_name": "heygen-com/hyperframes",
+   "language": "TypeScript",
+   "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
+   "delta": 702,
+   "stars": 112879
   }
  ],
  "narration": {
   "_warm": true,
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "window": [
    "2026-09-14",
-   "2026-12-23"
+   "2026-12-24"
   ],
   "takeaways": {
    "today": {
     "key": "today",
-    "text": "今天全网新增 +32,376 颗星，比前一天少了 39%，是明显偏冷的一天；在已记录的 99 天里排第 71。最热闹的一天是 2026-10-13（+120,528）。",
+    "text": "今天全网新增 +27,293 颗星，低于 100 天均值（+42,579）；在已记录的 100 天里排第 88。最热闹的一天是 2026-10-13（+120,528）。",
     "facts": {
-     "total_gain": 32376,
-     "avg_gain": 42733,
-     "days": 99,
-     "rank_by_gain": 71,
-     "wow_pct": -39,
-     "gainers": 244,
+     "total_gain": 27293,
+     "avg_gain": 42579,
+     "days": 100,
+     "rank_by_gain": 88,
+     "wow_pct": -16,
+     "gainers": 232,
      "peak_date": "2026-10-13",
      "peak_gain": 120528
     }
    },
    "daily_top": {
     "key": "daily_top",
-    "text": "今天涨得最快的是 the-shop/mitnc，+2,280；其次是 anthropics/rattle，+1,652。头名只占当日增量的 7%，涨得相当分散。",
+    "text": "今天涨得最快的是 anomalyco/blood，+3,569；其次是 NVIDIA/NOCA，+2,425。头名只占当日增量的 13%，涨得相当分散。",
     "facts": {
-     "leader": "the-shop/mitnc",
-     "leader_delta": 2280,
-     "runner_up": "anthropics/rattle",
-     "runner_up_delta": 1652,
-     "leader_share_pct": 7,
-     "total_gain": 32376
+     "leader": "anomalyco/blood",
+     "leader_delta": 3569,
+     "runner_up": "NVIDIA/NOCA",
+     "runner_up_delta": 2425,
+     "leader_share_pct": 13,
+     "total_gain": 27293
     }
    },
    "cumulative_top": {
     "key": "cumulative_top",
-    "text": "2026-09-14 到 2026-12-23 这段时间，debpalash/VoiceStudio 累计涨了 +106,740，是榜首；mattpocock/skills 以 +93,969 紧随其后。这个榜只算两端都有快照的 202 个仓库，窗口对所有人一致。",
+    "text": "2026-09-14 到 2026-12-24 这段时间，debpalash/VoiceStudio 累计涨了 +107,292，是榜首；mattpocock/skills 以 +94,731 紧随其后。这个榜只算两端都有快照的 202 个仓库，窗口对所有人一致。",
     "facts": {
      "leader": "debpalash/VoiceStudio",
-     "leader_delta": 106740,
+     "leader_delta": 107292,
      "runner_up": "mattpocock/skills",
-     "runner_up_delta": 93969,
+     "runner_up_delta": 94731,
      "comparable": 202,
      "start": "2026-09-14",
-     "end": "2026-12-23"
+     "end": "2026-12-24"
     }
    },
    "breadth": {
     "key": "breadth",
-    "text": "今天有 244 个项目在涨，占追踪池的 30%。",
+    "text": "今天有 232 个项目在涨，占追踪池的 29%。",
     "facts": {
-     "gainers": 244,
+     "gainers": 232,
      "tracked": 800,
-     "gainers_pct": 30
+     "gainers_pct": 29
     }
    },
    "languages": {
     "key": "languages",
-    "text": "追踪的 800 个项目里，Rust 最多，423 个，占 53%；其次是 Python（133）。",
+    "text": "追踪的 800 个项目里，Rust 最多，423 个，占 53%；其次是 Python（134）。",
     "facts": {
      "top": "Rust",
      "top_n": 423,

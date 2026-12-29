@@ -18,8 +18,10 @@
   rarity     组内分位（旧口径，保留给页面上的「组内分位」开关）
   traits     新星 / 爆发 / 常青 / 长跑者 / 沉默巨人 / 回归者，全部是数据判定
 
-页面本身是零依赖的静态 HTML，数据通过 `<script src="cards-data.js">` 注入，
-所以 file:// 和 GitHub Pages 都能直接打开。
+页面本身是零依赖的静态 HTML，数据分两层注入，所以 file:// 和 GitHub Pages 都能直接打开：
+
+  cards-top.js   首屏子集：星数前 TOP_N 张卡（完整字段），<script> 同步载入，首屏只传这一份
+  cards-data.js  全库：全部卡片，页面首屏渲染完成后异步载入并原地替换，搜索/筛选/计数全库生效
 
 边界：**只读快照库，不写数据库**。失败不应该影响看板和快照，调用方负责兜住异常。
 """
@@ -39,6 +41,10 @@ from .config import Settings
 log = logging.getLogger("star_pulse.cards")
 
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "codex.html"
+
+# 首屏子集大小：全库 1.2 万张卡一次性同步载入约 5.7 MB，手机首屏要等它下完。
+# 取星数前 300 张（约 160 KB）先渲染，全库交给页面异步载入。
+TOP_N = 300
 
 # ── 语言 → 阵营 ────────────────────────────────────────────────
 FACTIONS = {
@@ -278,6 +284,11 @@ def _payload(cards: list[dict]) -> list[dict]:
     return out
 
 
+def _top(payload: list[dict], n: int = TOP_N) -> list[dict]:
+    """首屏子集：payload 已按星数降序，取前 n 张（不复制字段，序列化结果与全库同构）。"""
+    return payload[:n]
+
+
 def build_cards(settings: Settings, conn: sqlite3.Connection) -> dict:
     """生成卡片数据与图鉴页。返回摘要；不写数据库。"""
     docs = settings.root / "docs"
@@ -316,6 +327,19 @@ def build_cards(settings: Settings, conn: sqlite3.Connection) -> dict:
     data_path = docs / "cards-data.js"
     data_path.write_text(js, encoding="utf-8")
 
+    top = _top(payload)
+    top_js = (
+        "/* 由 star_pulse.cards 自动生成，请勿手工编辑。\n"
+        f"   首屏子集：星数前 {len(top)} 张 / 全库 {len(payload)} 张；"
+        "全库见同目录 cards-data.js，由 codex.html 在首屏后异步载入。\n"
+        f"   最新快照 {latest}；口径见 star_pulse/cards.py */\n"
+        "window.CARDS_META = " + json.dumps(meta, ensure_ascii=False) + ";\n"
+        "window.CARDS_TOP = " + json.dumps(top, ensure_ascii=False, separators=(",", ":")) + ";\n"
+        "window.CARDS = window.CARDS_TOP;\n"
+    )
+    top_path = docs / "cards-top.js"
+    top_path.write_text(top_js, encoding="utf-8")
+
     if not TEMPLATE.is_file():
         raise FileNotFoundError(f"卡片模板缺失：{TEMPLATE}")
     # 站点导航与看板/项目/周报共用同一份（theme.sitenav / SITENAV_CSS）——
@@ -333,6 +357,9 @@ def build_cards(settings: Settings, conn: sqlite3.Connection) -> dict:
         "latest": latest,
         "translated": meta["translated"],
         "bytes": data_path.stat().st_size,
+        "top_cards": len(top),
+        "top_bytes": top_path.stat().st_size,
         "data": str(data_path),
+        "top": str(top_path),
         "page": str(docs / "codex.html"),
     }

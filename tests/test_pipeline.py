@@ -994,13 +994,26 @@ def test_cards_build(tmp: Path) -> None:
     # 两天快照 → 初现组、追踪期速度、有曲线
     assert all(c["ch"] == "初现" for c in payload)
     assert all(c["vk"] == "tracked" and c["sx"] for c in payload)
-    # 页面必须引用同目录的数据文件
+    # 首屏只同步载入子集 cards-top.js；全库 cards-data.js 由脚本异步载入（不再阻塞首屏）
     page = (settings.root / "docs" / "codex.html").read_text(encoding="utf-8")
-    assert 'src="cards-data.js"' in page
+    assert 'src="cards-top.js"' in page
+    assert 'src="cards-data.js"' not in page
+    assert 's.src = "cards-data.js"' in page
+    top_js = (settings.root / "docs" / "cards-top.js").read_text(encoding="utf-8")
+    top = json.loads(re.search(r"window\.CARDS_TOP = (\[.*\]);", top_js, re.S).group(1))
+    top_meta = json.loads(re.search(r"window\.CARDS_META = (\{.*?\});", top_js, re.S).group(1))
+    assert len(top) == min(cards.TOP_N, len(payload)), "首屏子集应取星数前 TOP_N 张"
+    assert [c["id"] for c in top] == [c["id"] for c in payload[:len(top)]], "子集顺序须与全库一致"
+    assert top_meta == meta, "子集与全库必须共用同一份 META"
+    assert "window.CARDS = window.CARDS_TOP;" in top_js
+    # 超过 TOP_N 时截断（纯函数，离线可测）
+    assert cards._top([{"id": i} for i in range(cards.TOP_N + 50)]) == [{"id": i} for i in range(cards.TOP_N)]
+    assert cards._top([{"id": 1}]) == [{"id": 1}]
     # 同一份数据重复构建必须字节一致，否则每天都会产生无意义的 diff
     cards.build_cards(settings, conn)
     assert (settings.root / "docs" / "cards-data.js").read_text(encoding="utf-8") == js
-    print("  [PASS] 卡片图鉴：一仓一卡、字段齐全、构建确定")
+    assert (settings.root / "docs" / "cards-top.js").read_text(encoding="utf-8") == top_js
+    print("  [PASS] 卡片图鉴：一仓一卡、字段齐全、首屏子集与全库同源、构建确定")
 
 
 def test_lab_build(tmp: Path) -> None:

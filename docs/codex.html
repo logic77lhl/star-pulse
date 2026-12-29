@@ -543,12 +543,17 @@ select.ctl.field{cursor:pointer;padding-right:24px}
   </div>
 </div>
 
-<script src="cards-data.js"></script>
+<script src="cards-top.js"></script>
 <script>
 (function(){
 "use strict";
+/* 首屏只同步载入 cards-top.js（星数前 300 张）；全库 cards-data.js 由 loadFull() 异步载入 */
 const CARDS = window.CARDS || [];
 const META  = window.CARDS_META || {};
+const TOTAL_ALL = META.total || CARDS.length;
+let fullLoaded = CARDS.length >= TOTAL_ALL;
+let fullLoading = false;
+let pendingCard = null;
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString("en-US");
 
@@ -833,9 +838,11 @@ function apply(){
     renderMore();
   }
   $("count").textContent = filtered.length.toLocaleString("en-US");
-  $("countOf").textContent = filtered.length === CARDS.length
-    ? "张卡 · 全部在列"
-    : `张卡 · 共 ${CARDS.length.toLocaleString("en-US")} 张`;
+  $("countOf").textContent = !fullLoaded
+    ? `张卡 · 已载入 ${CARDS.length.toLocaleString("en-US")} / ${TOTAL_ALL.toLocaleString("en-US")} 张（全库载入中…）`
+    : filtered.length === CARDS.length
+      ? "张卡 · 全部在列"
+      : `张卡 · 共 ${CARDS.length.toLocaleString("en-US")} 张`;
   $("sortedHint").textContent = {
     stars:"按体量排序 · 星数来自各自最后一次观测",
     rate: state.mode === "archive"
@@ -1085,6 +1092,47 @@ document.querySelectorAll("#modeSeg button").forEach(b => {
   });
 });
 
+/* ── 全库异步载入 ─────────────────────────────────
+   首屏只同步载入 cards-top.js（星数前 300 张）；全库 cards-data.js 在首屏渲染完成后
+   异步载入并原地并入 CARDS，搜索 / 筛选 / 计数随之覆盖全部卡片。 */
+function finishFullLoad(){
+  fullLoaded = true;
+  document.documentElement.classList.remove("cards-loading");
+  $("mNew").textContent = CARDS.filter(isNew).length.toLocaleString("en-US");
+  apply();
+  if (pendingCard){
+    const hit = CARDS.find(c => String(c.id) === String(pendingCard));
+    pendingCard = null;
+    if (hit) openCard(hit);
+  }
+}
+function loadFull(){
+  if (fullLoaded || fullLoading) return;
+  fullLoading = true;
+  document.documentElement.classList.add("cards-loading");
+  const s = document.createElement("script");
+  s.src = "cards-data.js";
+  s.async = true;
+  s.onload = () => {
+    fullLoading = false;
+    const full = window.CARDS || [];
+    if (full.length > CARDS.length){
+      CARDS.length = 0;
+      for (const c of full) CARDS.push(c);
+    }
+    finishFullLoad();
+  };
+  s.onerror = () => {
+    fullLoading = false;
+    document.documentElement.classList.remove("cards-loading");
+    $("countOf").textContent = `张卡 · 已载入 ${CARDS.length.toLocaleString("en-US")} / ${TOTAL_ALL.toLocaleString("en-US")} 张（全库载入失败，搜索或切换排序可重试）`;
+  };
+  document.head.appendChild(s);
+}
+function kickFullLoad(){
+  if (!fullLoaded) loadFull();
+}
+
 /* ── 启动 ─────────────────────────────────────────── */
 $("mCards").textContent = (META.total || CARDS.length).toLocaleString("en-US");
 $("mDays").textContent  = META.days || "—";
@@ -1101,12 +1149,29 @@ buildChips();
 updateModeUI();
 apply();
 
+/* 首屏渲染完成后异步载入全库：交互优先（搜索/排序/滚动/点卡立即触发），空闲兜底。
+   延迟到 load 之后约 2 秒（requestIdleCallback timeout 2.5s），首屏传输只含 codex.html + cards-top.js。 */
+if (!fullLoaded){
+  $("q").addEventListener("focus", kickFullLoad);
+  $("q").addEventListener("input", kickFullLoad);
+  $("sort").addEventListener("change", kickFullLoad);
+  $("grid").addEventListener("pointerdown", kickFullLoad, {passive:true});
+  window.addEventListener("scroll", kickFullLoad, {passive:true, once:true});
+  const schedule = () => {
+    if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(kickFullLoad, {timeout: 2500});
+    else setTimeout(kickFullLoad, 2000);
+  };
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule);
+}
+
 /* ?card=<repo_id> 直接展开某张卡（截图 / 视频取帧用） */
 const QS = new URLSearchParams(location.search);
 const wantCard = QS.get("card");
 if (wantCard){
   const hit = CARDS.find(c => String(c.id) === wantCard);
   if (hit) openCard(hit);
+  else if (!fullLoaded){ pendingCard = wantCard; loadFull(); }  // 深链卡片不在首屏子集里：载入全库后再展开
 }
 if (QS.has("about")){
   $("about").classList.add("on");

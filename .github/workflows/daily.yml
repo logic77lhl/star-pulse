@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 45
     steps:
       # fetch-depth: 0 —— 后面提交前要 `git pull --rebase`，浅克隆上会失败
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 

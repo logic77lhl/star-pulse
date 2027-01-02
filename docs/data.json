@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T09:22:04+08:00",
+ "generated_at": "2027-01-02T09:11:13+08:00",
  "tz_offset_hours": 8,
  "snapshot_dates": [
   "2026-09-14",
@@ -110,10 +110,11 @@
   "2026-12-29",
   "2026-12-30",
   "2026-12-31",
-  "2027-01-01"
+  "2027-01-01",
+  "2027-01-02"
  ],
- "tracked_repos": 12784,
- "latest_date": "2027-01-01",
+ "tracked_repos": 12809,
+ "latest_date": "2027-01-02",
  "daily_summary": [
   {
    "date": "2026-09-14",
@@ -1313,6 +1314,17 @@
    "top_delta": 1956,
    "new_repos": 40,
    "prev": "2026-12-31"
+  },
+  {
+   "date": "2027-01-02",
+   "repos": 800,
+   "is_first": false,
+   "total_gain": 66369,
+   "gainers": 645,
+   "top_name": "physicsdolphin/nv-uefi-unlocker",
+   "top_delta": 1810,
+   "new_repos": 29,
+   "prev": "2027-01-01"
   }
  ],
  "cumulative_top": [
@@ -1320,228 +1332,228 @@
    "repo_id": 1206390571,
    "full_name": "debpalash/VoiceStudio",
    "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
-   "delta": 111437,
-   "stars": 138865,
+   "delta": 111927,
+   "stars": 139355,
    "language": "Python"
   },
   {
    "repo_id": 1148788086,
    "full_name": "mattpocock/skills",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
-   "delta": 102144,
-   "stars": 363615,
+   "delta": 103374,
+   "stars": 364845,
    "language": "Shell"
   },
   {
    "repo_id": 1266797999,
    "full_name": "DietrichGebert/ponytail",
    "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
-   "delta": 85679,
-   "stars": 223246,
+   "delta": 86310,
+   "stars": 223877,
    "language": "JavaScript"
   },
   {
    "repo_id": 1359648985,
    "full_name": "eternity4719/HowToLiveBetter",
    "description": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
-   "delta": 80338,
-   "stars": 80553,
+   "delta": 80387,
+   "stars": 80602,
    "language": "HTML"
   },
   {
    "repo_id": 1136590548,
    "full_name": "affaan-m/ECC",
    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-   "delta": 74840,
-   "stars": 332721,
+   "delta": 75286,
+   "stars": 333167,
    "language": "JavaScript"
   },
   {
    "repo_id": 1177402105,
    "full_name": "heygen-com/hyperframes",
    "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
-   "delta": 67928,
-   "stars": 117644,
+   "delta": 68529,
+   "stars": 118245,
    "language": "TypeScript"
   },
   {
    "repo_id": 1211139949,
    "full_name": "tt-a1i/archify",
-   "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso",
-   "delta": 55143,
-   "stars": 116303,
+   "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill & MCP server for Claude Code,",
+   "delta": 55645,
+   "stars": 116805,
    "language": "JavaScript"
   },
   {
    "repo_id": 1212769188,
    "full_name": "cathrynlavery/diagram-design",
    "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
-   "delta": 45634,
-   "stars": 85002,
+   "delta": 45743,
+   "stars": 85111,
    "language": "HTML"
-  },
-  {
-   "repo_id": 1241960226,
-   "full_name": "alibaba/open-code-review",
-   "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,",
-   "delta": 38636,
-   "stars": 62440,
-   "language": "Go"
   },
   {
    "repo_id": 1277471539,
    "full_name": "bilawalsidhu/gods-eye-view",
    "description": "God's Eye View: a spy satellite simulator in your browser, except the data is real. Live open source spatial intelligence on a photorealistic 3D globe. Official site: godseyeview.ai",
-   "delta": 38584,
-   "stars": 70928,
+   "delta": 38724,
+   "stars": 71068,
    "language": "JavaScript"
+  },
+  {
+   "repo_id": 1241960226,
+   "full_name": "alibaba/open-code-review",
+   "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,",
+   "delta": 38676,
+   "stars": 62480,
+   "language": "Go"
   }
  ],
  "cumulative_comparable": 202,
  "daily_top": [
   {
-   "repo_id": 1518415022,
-   "full_name": "DeadInternetStudios/wet-pixels",
-   "language": "Python",
-   "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
-   "delta": 1956,
-   "stars": 3895
-  },
-  {
    "repo_id": 1433985108,
    "full_name": "physicsdolphin/nv-uefi-unlocker",
    "language": "Rust",
    "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-",
-   "delta": 1916,
-   "stars": 7803
+   "delta": 1810,
+   "stars": 9613
+  },
+  {
+   "repo_id": 1518415022,
+   "full_name": "DeadInternetStudios/wet-pixels",
+   "language": "Python",
+   "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+   "delta": 1401,
+   "stars": 5296
   },
   {
    "repo_id": 1148788086,
    "full_name": "mattpocock/skills",
    "language": "Shell",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
-   "delta": 1220,
-   "stars": 363615
-  },
-  {
-   "repo_id": 1219400421,
-   "full_name": "0x0funky/agent-sprite-forge",
-   "language": "Python",
-   "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
-   "delta": 1188,
-   "stars": 15966
+   "delta": 1230,
+   "stars": 364845
   },
   {
    "repo_id": 1510691550,
    "full_name": "fursonek/smooth",
    "language": "Rust",
    "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
-   "delta": 1036,
-   "stars": 14254
-  },
-  {
-   "repo_id": 787076358,
-   "full_name": "firecrawl/firecrawl",
-   "language": "TypeScript",
-   "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-   "delta": 987,
-   "stars": 227384
-  },
-  {
-   "repo_id": 1511970976,
-   "full_name": "everettjf/PocketNT",
-   "language": "C++",
-   "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
-   "delta": 976,
-   "stars": 4340
-  },
-  {
-   "repo_id": 765083837,
-   "full_name": "opendatalab/MinerU",
-   "language": "Python",
-   "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
-   "delta": 862,
-   "stars": 90594
+   "delta": 1164,
+   "stars": 15418
   },
   {
    "repo_id": 1516241454,
    "full_name": "mino-minomushi/NatuPy",
    "language": "Python",
    "description": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python",
-   "delta": 856,
-   "stars": 1389
+   "delta": 1125,
+   "stars": 2514
   },
   {
-   "repo_id": 1511861985,
-   "full_name": "anomalyco/bloodshot",
-   "language": "C",
-   "description": "A code-first film studio written in Blood",
-   "delta": 768,
-   "stars": 8503
+   "repo_id": 1515697284,
+   "full_name": "colombo-77/Trapman",
+   "language": "JavaScript",
+   "description": "Endless honeypot maze for AI attack agents",
+   "delta": 1093,
+   "stars": 2439
+  },
+  {
+   "repo_id": 1516759185,
+   "full_name": "anomalyco/bleed",
+   "language": null,
+   "description": "A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for people and agents. Free, no account.",
+   "delta": 1065,
+   "stars": 2103
+  },
+  {
+   "repo_id": 787076358,
+   "full_name": "firecrawl/firecrawl",
+   "language": "TypeScript",
+   "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+   "delta": 976,
+   "stars": 228360
+  },
+  {
+   "repo_id": 1514605974,
+   "full_name": "zhinea/tinydroid",
+   "language": "Rust",
+   "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+   "delta": 973,
+   "stars": 5376
+  },
+  {
+   "repo_id": 1511970976,
+   "full_name": "everettjf/PocketNT",
+   "language": "C++",
+   "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
+   "delta": 905,
+   "stars": 5245
   }
  ],
  "narration": {
   "_warm": true,
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "window": [
    "2026-09-14",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "takeaways": {
    "today": {
     "key": "today",
-    "text": "今天全网新增 +35,546 颗星，比前一天少了 39%，是明显偏冷的一天；在已记录的 108 天里排第 62。最热闹的一天是 2026-10-13（+120,528）。",
+    "text": "今天全网新增 +66,369 颗星，比前一天多了 87%，是明显偏热的一天；在已记录的 109 天里排第 12。最热闹的一天是 2026-10-13（+120,528）。",
     "facts": {
-     "total_gain": 35546,
-     "avg_gain": 42574,
-     "days": 108,
-     "rank_by_gain": 62,
-     "wow_pct": -39,
-     "gainers": 635,
+     "total_gain": 66369,
+     "avg_gain": 42792,
+     "days": 109,
+     "rank_by_gain": 12,
+     "wow_pct": 87,
+     "gainers": 645,
      "peak_date": "2026-10-13",
      "peak_gain": 120528
     }
    },
    "daily_top": {
     "key": "daily_top",
-    "text": "今天涨得最快的是 DeadInternetStudios/wet-pixels，+1,956；其次是 physicsdolphin/nv-uefi-unlocker，+1,916。头名只占当日增量的 6%，涨得相当分散。",
+    "text": "今天涨得最快的是 physicsdolphin/nv-uefi-unlocker，+1,810；其次是 DeadInternetStudios/wet-pixels，+1,401。头名只占当日增量的 3%，涨得相当分散。",
     "facts": {
-     "leader": "DeadInternetStudios/wet-pixels",
-     "leader_delta": 1956,
-     "runner_up": "physicsdolphin/nv-uefi-unlocker",
-     "runner_up_delta": 1916,
-     "leader_share_pct": 6,
-     "total_gain": 35546
+     "leader": "physicsdolphin/nv-uefi-unlocker",
+     "leader_delta": 1810,
+     "runner_up": "DeadInternetStudios/wet-pixels",
+     "runner_up_delta": 1401,
+     "leader_share_pct": 3,
+     "total_gain": 66369
     }
    },
    "cumulative_top": {
     "key": "cumulative_top",
-    "text": "2026-09-14 到 2027-01-01 这段时间，debpalash/VoiceStudio 累计涨了 +111,437，是榜首；mattpocock/skills 以 +102,144 紧随其后。这个榜只算两端都有快照的 202 个仓库，窗口对所有人一致。",
+    "text": "2026-09-14 到 2027-01-02 这段时间，debpalash/VoiceStudio 累计涨了 +111,927，是榜首；mattpocock/skills 以 +103,374 紧随其后。这个榜只算两端都有快照的 202 个仓库，窗口对所有人一致。",
     "facts": {
      "leader": "debpalash/VoiceStudio",
-     "leader_delta": 111437,
+     "leader_delta": 111927,
      "runner_up": "mattpocock/skills",
-     "runner_up_delta": 102144,
+     "runner_up_delta": 103374,
      "comparable": 202,
      "start": "2026-09-14",
-     "end": "2027-01-01"
+     "end": "2027-01-02"
     }
    },
    "breadth": {
     "key": "breadth",
-    "text": "今天有 635 个项目在涨，占追踪池的 79%。",
+    "text": "今天有 645 个项目在涨，占追踪池的 81%。",
     "facts": {
-     "gainers": 635,
+     "gainers": 645,
      "tracked": 800,
-     "gainers_pct": 79
+     "gainers_pct": 81
     }
    },
    "languages": {
     "key": "languages",
-    "text": "追踪的 800 个项目里，Rust 最多，408 个，占 51%；其次是 Python（118）。",
+    "text": "追踪的 800 个项目里，Rust 最多，409 个，占 51%；其次是 Python（118）。",
     "facts": {
      "top": "Rust",
-     "top_n": 408,
+     "top_n": 409,
      "top_pct": 51,
      "distinct": 25,
      "total_repos": 800
